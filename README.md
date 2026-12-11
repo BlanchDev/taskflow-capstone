@@ -154,7 +154,7 @@ POSTGRES_PASSWORD=YOUR_PASSWORD
 POSTGRES_DB=taskflow_db
 
 DATABASE_URL=postgresql://taskflow_user:YOUR_PASSWORD@localhost:5432/taskflow_db
-DB_URL=postgresql://taskflow_user:YOUR_PASSWORD@postgres:5432/taskflow_db
+DATABASE_URL_DOCKER=postgresql://taskflow_user:YOUR_PASSWORD@postgres:5432/taskflow_db
 
 NODE_ENV=development
 HOST=127.0.0.1
@@ -167,7 +167,7 @@ CORS_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 
 `DATABASE_URL`, yerel geliştirme ve migration araçları tarafından kullanılmaktadır.
 
-`DB_URL`, Docker içerisindeki API'nin PostgreSQL bağlantısı için kullanılmaktadır.
+`DATABASE_URL_DOCKER`, Docker içerisindeki API'nin PostgreSQL bağlantısı için kullanılmaktadır.
 
 Gerçek environment dosyaları Git deposuna dahil edilmemelidir.
 
