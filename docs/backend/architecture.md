@@ -37,28 +37,39 @@ taskflow-capstone/
 | Workspace         | Sorumluluk                                           |
 | ----------------- | ---------------------------------------------------- |
 | apps/api          | Express REST API                                     |
-| apps/web          | Frontend uygulaması için ayrılan alan                |
+| apps/web          | React, Vite, SCSS ve merkezi HTTP istemcisi                |
 | packages/database | Veri tabanı şemaları, ilişkiler ve bağlantı yönetimi |
-| packages/shared   | Ortak kodlar için ayrılan alan                       |
+| packages/shared   | Ortak API veri sözleşmeleri ve tipler                       |
 | docs              | Teknik dokümantasyon ve test çıktıları               |
 
-Frontend ve shared paketleri backend geliştirme aşamasında aktif olarak kullanılmamaktadır.
+Dört aktif npm workspace bulunmaktadır. `@taskflow/web`, ortak tipleri `@taskflow/shared` üzerinden kullanır. API entegrasyon testleri de shared paketini geliştirme bağımlılığı olarak kullanır; API'nin production kaynak kodu henüz bu pakete bağlı değildir.
+
+Shared paketinde React, Express veya Drizzle ORM bağımlılığı bulunmaz. HTTP üzerinden taşınan DTO'lar ve response tipleri tanımlanır; tarih alanları JSON sözleşmesinde string olarak temsil edilir. Frontend doğrudan database paketini import etmez.
 
 ## 3. Sistem Mimarisi
 
 ```mermaid
 flowchart TD
-    Client["HTTP Client / Frontend"]
+    Client["React / HTTP Client"]
+    Shared["@taskflow/shared"]
+    Tests["Native API tests"]
     API["Express REST API"]
     DBPackage["@taskflow/database"]
     PostgreSQL[("PostgreSQL 17")]
 
+    Client -.->|TypeScript types| Shared
+    Tests -.->|TypeScript types| Shared
+    Tests -->|HTTP / JSON| API
     Client <-->|HTTP / JSON| API
     API --> DBPackage
     DBPackage <-->|SQL / Connection Pool| PostgreSQL
 ```
 
 HTTP istemcileri doğrudan veri tabanına erişmez. Bütün veri işlemleri REST API üzerinden gerçekleştirilir.
+
+Frontend altyapısında React, Vite, SCSS Modules, CSS custom properties ile tema yönetimi ve `fetch()` tabanlı merkezi HTTP istemcisi bulunmaktadır. Görev listeleme, detay ve istatistik servis metotları tanımlanmıştır. Gerçek veriyle çalışan CRUD ekranları, kalıcı tema tercihi ve canlı dağıtım henüz tamamlanmamıştır.
+
+Frontend HTTP istemcisindeki `ApiError` sınıfı HTTP durum kodu ve API hata kodunu taşır. TypeScript sözleşmeleri derleme zamanı kontrolü sağlar; HTTP yanıtları için kapsamlı runtime şema doğrulaması henüz uygulanmamıştır.
 
 ## 4. Backend Katmanları
 
@@ -231,6 +242,11 @@ API container'ı:
 - Root olmayan kullanıcıyla çalışır.
 - Docker layer caching yaklaşımını kullanır.
 - TypeScript kaynak kodlarını TSX ile çalıştırır.
+- Dört workspace'in `package.json` dosyasını ve ortak lockfile'ı kopyalar.
+- `npm ci --omit=dev --workspace=@taskflow/api --workspace=@taskflow/database --include-workspace-root=false` ile API ve database odaklı production kurulumu yapar.
+- Frontend kaynaklarını ve entegrasyon testlerini image'a kopyalamaz. Shared paketinin kaynakları şu an production API için gerekli değildir; ileride runtime bağımlılığı olursa Dockerfile yeniden düzenlenmelidir.
+
+API ve PostgreSQL sağlık kontrolleri Docker Compose üzerinden doğrulanmıştır. Host portları `127.0.0.1` adresine bağlanır; API container içerisinde `0.0.0.0:3000` üzerinden dinler. Migration ve seed işlemleri host üzerinden ayrıca çalıştırılır.
 
 ## 10. Graceful Shutdown
 
@@ -254,22 +270,80 @@ Kapanma işleminin takılması durumunda 10 saniyelik timeout mekanizması bulun
 
 ## 11. Test Mimarisi
 
-API testleri Postman Collection ve Newman kullanılarak gerçekleştirilmektedir.
+Postman Collection manuel doğrulama için korunur. Otomatik API entegrasyon testleri Node.js'in yerleşik test runner altyapısı, `node:assert/strict` ve native `fetch()` kullanılarak gerçekleştirilir. TypeScript test dosyaları TSX ile çalıştırılır.
 
-Test kapsamı:
+```text
+apps/api/tests/
+├── helpers.ts
+├── api.test.ts
+└── tsconfig.json
+```
 
-| Test grubu          | Request | Assertion |
-| ------------------- | ------: | --------: |
-| Tasks               |      11 |        25 |
-| Users               |       2 |         5 |
-| Projects            |       3 |         8 |
-| Validation & Errors |       6 |        13 |
-| System              |       2 |         5 |
-| Toplam              |      24 |        56 |
+`helpers.ts` ortak HTTP istekleri, 10 saniyelik istek timeout'u, hata kontrolleri, dinamik seed üyeliği çözümleme ve geçici görev temizleme fonksiyonlarını barındırır. `api.test.ts` sıralı alt testleri tanımlar. Ayrı `tsconfig.json`, test kaynaklarının tip kontrolünü production kaynaklarından ayırır.
 
-CRUD testlerinde oluşturulan görevin UUID değeri collection değişkeni olarak saklanmaktadır. Test akışı sonunda oluşturulan görev silinerek veri tabanının başlangıç durumunun korunması hedeflenmektedir.
+```mermaid
+flowchart TD
+    Runner["node:test"]
+    Tests["api.test.ts"]
+    Helpers["helpers.ts / fetch"]
+    Shared["@taskflow/shared"]
+    API["Local or Docker REST API"]
+    DB[("PostgreSQL")]
+    Runner --> Tests
+    Tests --> Helpers
+    Tests -.-> Shared
+    Helpers -.-> Shared
+    Helpers <-->|HTTP / JSON| API
+    API --> DB
+```
 
-## 12. Mimari Sınırlamalar
+| Test grubu | Senaryo |
+| --- | ---: |
+| Tasks | 11 |
+| Users | 2 |
+| Projects | 3 |
+| Validation & Errors | 6 |
+| System | 2 |
+| **Toplam** | **24** |
+
+12 Aralık 2026 tarihinde hem yerel API hem Docker API üzerinde ana test dahil 25/25 test başarılı olmuş; başarısız, atlanan veya iptal edilen test bulunmamıştır. Docker API çalıştırmasının toplam süresi 627,53 ms'dir. TAP raporu ayrı bir çalıştırmada üretilmiştir.
+
+```bash
+npm run typecheck:tests -w @taskflow/api
+npm run test:api
+```
+
+Kullanıcı kimlikleri proje üyelerinden dinamik olarak alınır. CRUD akışında benzersiz görev başlığı üretilir; oluşturulan görev kimliği kaydedilir. Test sonrası `t.after()` ile kaydedilmiş geçici kayıtlar temizlenmeye çalışılır. Boş güncelleme testi kendi geçici kaydını kullanır. Zorla sonlandırma, ağ hatası veya eksik oluşturma yanıtı halinde temizleme garanti edilemez.
+
+Testler seed verisine bağımlıdır: sıralama senaryosu üç başlangıç görevini, üyelik senaryosu üç başlangıç üyesini bekler. Bu nedenle yalnızca ayrılmış yerel test/geliştirme veritabanında çalıştırılmalıdır.
+
+- [Postman Collection](postman/TaskFlow-API.postman_collection.json)
+- [Native entegrasyon test raporu](tests/integration-results.tap)
+
+## 12. Bağımlılık Güvenliği
+
+İlk npm denetiminde 23 güvenlik kaydı bulunmuştur. Vite ile esbuild sürüm uyuşmazlığı ve Drizzle Kit'in eski transitif esbuild sürümü giderildikten sonra 19 kayıt kalmıştır. Kalan kayıtlar Newman bağımlılık ağacına aittir. Otomatik testler native Node.js altyapısına taşınarak Newman kaldırılmıştır.
+
+Root `package.json` içindeki kapsamı sınırlandırılmış override:
+
+```json
+"overrides": {
+  "@esbuild-kit/core-utils": {
+    "esbuild": "0.25.12"
+  }
+}
+```
+
+Frontend workspace'i `esbuild@0.28.2` sürümünü sabitler. Drizzle Kit ve TSX/Vite kendi uyumlu esbuild sürümlerini kullanır. Lockfile yeniden oluşturulmuş, temiz kurulum ve Drizzle Kit kontrolleri yapılmıştır. Override eski paketin orijinal sürüm aralığı dışına çıktığı için sürüm güncellemelerinde yeniden değerlendirilmelidir. `@esbuild-kit/esm-loader` ve `@esbuild-kit/core-utils` hâlâ deprecated paketlerdir.
+
+12 Aralık 2026 tarihli yerel monorepo denetimlerinde `npm audit` ve `npm audit --omit=dev` sıfır bilinen npm güvenlik açığı raporlamıştır.
+
+- [Tam npm audit raporu](tests/security-audit.json)
+- [Production npm audit raporu](tests/production-security-audit.json)
+
+Bu denetimler uygulamanın, container image'ının veya işletim sistemi paketlerinin tüm güvenlik risklerini kapsamaz.
+
+## 13. Mimari Sınırlamalar
 
 Mevcut sürümde authentication ve authorization mekanizmaları bulunmamaktadır. Proje üyelikleri ve roller veri modeli seviyesinde tanımlanmıştır.
 
@@ -277,4 +351,4 @@ CORS, istemci origin yapılandırması için kullanılmaktadır ve bir yetkilend
 
 Migration ve seed işlemleri API başlangıcında otomatik olarak çalıştırılmamaktadır.
 
-Mevcut sistem, yerel geliştirme ve eğitim amaçlı görev yönetimi senaryolarına odaklanmaktadır.
+Mevcut sistem, yerel geliştirme ve eğitim amaçlı görev yönetimi senaryolarına odaklanmaktadır. Kimlik doğrulama ve yetkilendirme olmadan API herkese açık bir production ortamına sunulmamalıdır. Frontend CRUD ekranları ve canlı dağıtım geliştirme kapsamındadır, henüz tamamlanmamıştır.

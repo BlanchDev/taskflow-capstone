@@ -1,0 +1,161 @@
+TAP version 13
+# Subtest: TaskFlow API Integration Tests
+    # Subtest: Create Task
+    ok 1 - Create Task
+      ---
+      duration_ms: 33.9445
+      type: 'test'
+      ...
+    # Subtest: Get Task by ID
+    ok 2 - Get Task by ID
+      ---
+      duration_ms: 7.3626
+      type: 'test'
+      ...
+    # Subtest: Update Task
+    ok 3 - Update Task
+      ---
+      duration_ms: 10.3872
+      type: 'test'
+      ...
+    # Subtest: Delete Task
+    ok 4 - Delete Task
+      ---
+      duration_ms: 7.138
+      type: 'test'
+      ...
+    # Subtest: Verify Deletion
+    ok 5 - Verify Deletion
+      ---
+      duration_ms: 6.5789
+      type: 'test'
+      ...
+    # Subtest: List Tasks
+    ok 6 - List Tasks
+      ---
+      duration_ms: 15.1928
+      type: 'test'
+      ...
+    # Subtest: Filter Tasks
+    ok 7 - Filter Tasks
+      ---
+      duration_ms: 11.2084
+      type: 'test'
+      ...
+    # Subtest: Search Tasks
+    ok 8 - Search Tasks
+      ---
+      duration_ms: 6.2813
+      type: 'test'
+      ...
+    # Subtest: Paginated Tasks
+    ok 9 - Paginated Tasks
+      ---
+      duration_ms: 6.1306
+      type: 'test'
+      ...
+    # Subtest: Sort Tasks
+    ok 10 - Sort Tasks
+      ---
+      duration_ms: 6.9422
+      type: 'test'
+      ...
+    # Subtest: Task Statistics
+    ok 11 - Task Statistics
+      ---
+      duration_ms: 4.6304
+      type: 'test'
+      ...
+    # Subtest: List Users
+    ok 12 - List Users
+      ---
+      duration_ms: 5.6408
+      type: 'test'
+      ...
+    # Subtest: Get User by ID
+    ok 13 - Get User by ID
+      ---
+      duration_ms: 3.9993
+      type: 'test'
+      ...
+    # Subtest: List Projects
+    ok 14 - List Projects
+      ---
+      duration_ms: 5.0403
+      type: 'test'
+      ...
+    # Subtest: Get Project by ID
+    ok 15 - Get Project by ID
+      ---
+      duration_ms: 5.4659
+      type: 'test'
+      ...
+    # Subtest: List Project Members
+    ok 16 - List Project Members
+      ---
+      duration_ms: 9.1687
+      type: 'test'
+      ...
+    # Subtest: Invalid UUID
+    ok 17 - Invalid UUID
+      ---
+      duration_ms: 6.3698
+      type: 'test'
+      ...
+    # Subtest: Task Not Found
+    ok 18 - Task Not Found
+      ---
+      duration_ms: 6.2602
+      type: 'test'
+      ...
+    # Subtest: Invalid Body
+    ok 19 - Invalid Body
+      ---
+      duration_ms: 5.7389
+      type: 'test'
+      ...
+    # Subtest: Empty Update
+    ok 20 - Empty Update
+      ---
+      duration_ms: 20.4454
+      type: 'test'
+      ...
+    # Subtest: Invalid Pagination
+    ok 21 - Invalid Pagination
+      ---
+      duration_ms: 4.9282
+      type: 'test'
+      ...
+    # Subtest: Unknown Endpoint
+    ok 22 - Unknown Endpoint
+      ---
+      duration_ms: 4.7762
+      type: 'test'
+      ...
+    # Subtest: API Information
+    ok 23 - API Information
+      ---
+      duration_ms: 5.3863
+      type: 'test'
+      ...
+    # Subtest: Health Check
+    ok 24 - Health Check
+      ---
+      duration_ms: 6.3214
+      type: 'test'
+      ...
+    1..24
+ok 1 - TaskFlow API Integration Tests
+  ---
+  duration_ms: 258.9143
+  type: 'test'
+  ...
+1..1
+# tests 25
+# suites 0
+# pass 25
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 679.8774

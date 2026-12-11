@@ -42,32 +42,39 @@ Geliştirme sürecinde kod kalitesi, veri bütünlüğü, hata yönetimi, katman
 | Docker         | Container tabanlı çalışma ortamı                    |
 | Docker Compose | Servis organizasyonu                                |
 | Postman        | API testleri                                        |
-| Newman         | Otomatik API testlerinin terminalden çalıştırılması |
+| Node.js Test Runner | Otomatik API entegrasyon testleri |
+| React ve Vite | Geliştirilmekte olan frontend altyapısı |
+| SCSS Modules | Tema ve bileşen stilleri |
 | Git & GitHub   | Versiyon kontrolü                                   |
 
 ## 5. Yazılım Mimarisi
 
-Proje, monorepo yapısı kullanılarak geliştirilmiştir. Backend uygulaması ve veri tabanı katmanı bağımsız workspace paketleri olarak organize edilmiştir.
+Proje, monorepo yapısı kullanılarak geliştirilmiştir. Backend (`@taskflow/api`), frontend (`@taskflow/web`), veri tabanı (`@taskflow/database`) ve ortak API tipleri (`@taskflow/shared`) dört bağımsız workspace olarak organize edilmiştir. Frontend ve API testleri ortak HTTP veri sözleşmelerinden yararlanır.
 
 Backend içerisinde router, middleware, controller ve service katmanları birbirinden ayrılmıştır. Bu yaklaşım sayesinde her katman kendi sorumluluğuna odaklanmakta ve kodun sürdürülebilirliği artırılmaktadır.
 
 ## 6. Test ve Kalite Güvencesi
 
-REST API, Postman ve Newman kullanılarak test edilmiştir.
+REST API, Postman ile manuel doğrulama ve Node.js'in yerleşik test runner altyapısıyla otomatik entegrasyon testleri kullanılarak test edilmiştir. Native testler `node:test`, `node:assert/strict` ve `fetch()` üzerine kuruludur.
 
-| Metrik                 | Sonuç |
-| ---------------------- | ----: |
-| HTTP test isteği       |    24 |
-| Otomatik test kontrolü |    56 |
-| Başarılı test          |    56 |
-| Başarısız test         |     0 |
-| Test başarı oranı      |  %100 |
+| Metrik | Sonuç |
+| --- | ---: |
+| Test senaryosu | 24 |
+| Ana test dahil toplam | 25 |
+| Başarılı test | 25 |
+| Başarısız test | 0 |
+| Atlanan / iptal edilen test | 0 |
+| Test başarı oranı | %100 |
 
-Testler; CRUD işlemlerini, veri doğrulamayı, filtrelemeyi, sayfalamayı, veri tabanı ilişkilerini, istatistik hesaplamalarını ve hata senaryolarını kapsamaktadır.
+Testler CRUD işlemlerini, veri doğrulamayı, filtrelemeyi, sayfalamayı, veri tabanı ilişkilerini, istatistik hesaplamalarını ve hata senaryolarını kapsamaktadır. Yerel ve Docker API ortamlarında 12 Aralık 2026 tarihinde başarıyla çalıştırılmıştır.
+
+Bağımlılık iyileştirmeleri kapsamında eski esbuild sürümü düzeltilmiş ve Newman otomatik test bağımlılığı kaldırılmıştır. Yerel monorepo `npm audit` ve `npm audit --omit=dev` denetimleri aynı tarihte sıfır bilinen npm güvenlik açığı raporlamıştır. Bu sonuç tüm uygulamanın güvenli olduğunu garanti etmez. Postman Collection teslim ve manuel doğrulama için korunmaktadır.
+
+Ayrıntılı test ve güvenlik raporları [yazılım mimarisi](architecture.md) belgesinde listelenmiştir.
 
 ## 7. Kapsam ve Sınırlamalar
 
-Mevcut backend sürümü görev yönetimi ve ilişkili veri işlemlerine odaklanmaktadır. Kimlik doğrulama, yetkilendirme ve kullanıcı kayıt işlemleri mevcut sürümün kapsamı dışındadır.
+Mevcut backend sürümü görev yönetimi ve ilişkili veri işlemlerine odaklanmaktadır. Kimlik doğrulama, yetkilendirme ve kullanıcı kayıt işlemleri mevcut sürümün kapsamı dışındadır. API eğitim ve yerel geliştirme amaçlıdır. React frontend için tasarım sistemi, ortak tipler ve HTTP istemcisi oluşturulmuştur; CRUD ekranları ve canlı dağıtım henüz tamamlanmamıştır.
 
 ## 8. Sonuç
 
