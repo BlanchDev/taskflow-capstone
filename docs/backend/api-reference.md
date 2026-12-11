@@ -13,6 +13,10 @@ TaskFlow API, HTTP ve JSON tabanlı bir REST API olarak geliştirilmiştir.
 | Content Type        | application/json               |
 | Authentication      | Mevcut sürümde bulunmamaktadır |
 
+JSON örnekleri demo veriye aittir. Kullanıcı UUID'leri ve zaman damgaları kurulumlar arasında değişebilir. Gerçek isteklerde kullanıcı kimliklerini `/api/v1/users` veya `/api/v1/projects/:id/members` üzerinden alın. Demo proje kimliği sabittir. Tarih alanları HTTP yanıtlarında ISO 8601 string olarak taşınır; nullable alanlar `null` olabilir.
+
+Frontend ve API entegrasyon testleri `@taskflow/shared` paketindeki HTTP tiplerini kullanır. Bu TypeScript tipleri runtime response doğrulaması yerine geçmez.
+
 ## 2. Endpoint Listesi
 
 | Method | Endpoint                     | Açıklama                  |
@@ -593,42 +597,48 @@ Desteklenen HTTP metotları:
 - DELETE
 - OPTIONS
 
-Preflight cache süresi 600 saniyedir.
+Preflight cache süresi 600 saniyedir. İzin verilen request header `Content-Type` olup credentials desteği etkin değildir.
 
 CORS bir authentication veya authorization mekanizması değildir.
 
 ## 11. API Testing
 
-API testleri Postman ve Newman üzerinden gerçekleştirilmektedir.
+Postman Collection manuel doğrulama ve endpoint gösterimi için korunmaktadır. Otomatik entegrasyon testleri Node.js'in yerleşik `node:test`, `node:assert/strict` ve native `fetch()` özellikleri kullanılarak çalıştırılır.
 
-Collection dosyası:
+- [TaskFlow Postman Collection](postman/TaskFlow-API.postman_collection.json)
+- [Native API entegrasyon test raporu (TAP)](tests/integration-results.tap)
 
-[TaskFlow Postman Collection](postman/TaskFlow.fixed.postman_collection.json)
+API ve PostgreSQL çalışır durumda olmalı, demo seed verileri yüklenmiş olmalıdır. Testler ayrılmış yerel geliştirme veya test veri tabanında çalıştırılmalıdır; sıralama ve üyelik testleri üç başlangıç görevi ve üç demo üyeyi bekler.
 
-Test raporu:
-
-[Newman Test Results](postman/test-results.json)
-
-API çalışır durumdayken root dizininden aşağıdaki komut kullanılabilir:
+Root dizininden:
 
 ```bash
+npm run typecheck:tests -w @taskflow/api
 npm run test:api
 ```
 
-### Test Sonuçları
+| Test grubu | Senaryo |
+| --- | ---: |
+| Tasks | 11 |
+| Users | 2 |
+| Projects | 3 |
+| Validation & Errors | 6 |
+| System | 2 |
+| **Toplam** | **24** |
 
-| Test Grubu          | Request | Başarılı Assertion |
-| ------------------- | ------: | -----------------: |
-| Tasks               |      11 |                 25 |
-| Users               |       2 |                  5 |
-| Projects            |       3 |                  8 |
-| Validation & Errors |       6 |                 13 |
-| System              |       2 |                  5 |
-| Toplam              |      24 |                 56 |
+### Son doğrulanan API test sonuçları (12 Aralık 2026)
 
-Son doğrulanan Newman çalıştırmasında 56 assertion başarılı olmuş ve hiçbir hata oluşmamıştır.
+| Metrik | Sonuç |
+| --- | ---: |
+| Ana test dahil toplam | 25 |
+| Başarılı test | 25 |
+| Başarısız test | 0 |
+| Atlanan / iptal edilen test | 0 |
+| Docker API çalıştırmasının toplam süresi | 627,53 ms |
 
-Testlerin bir bölümü başlangıç verilerine bağlıdır. Testlerin beklenen sonuçları üretmesi için demo seed verilerinin mevcut olması gerekmektedir.
+Testler yerel API ve Docker API ortamlarında başarıyla doğrulanmıştır. Kullanıcı kimlikleri dinamik olarak çözülür. CRUD ve boş güncelleme testlerinde oluşturulan geçici görevlerin kaydedilmiş kimlikleri temizleme aşamasında kullanılır. Zorla sonlandırma veya ağ hatası halinde geçici kayıt kalabilir.
+
+Bağımlılık denetimlerinde yerel monorepo için 12 Aralık 2026 tarihinde sıfır bilinen npm güvenlik açığı raporlanmıştır. [Tam audit](tests/security-audit.json) ve [production audit](tests/production-security-audit.json) raporları test sonuçlarından ayrı değerlendirilmelidir.
 
 ## 12. API Sınırlamaları
 

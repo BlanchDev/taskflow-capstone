@@ -11,15 +11,14 @@
     "check": "biome check .",
     "check:fix": "biome check --write .",
     "check:ci": "biome ci .",
-    "test:api": "newman run docs/backend/postman/TaskFlow-API.postman_collection.json"
+    "test:api": "npm run test:integration -w @taskflow/api"
   },
   "workspaces": [
     "apps/*",
     "packages/*"
   ],
   "devDependencies": {
-    "@biomejs/biome": "2.6.10",
-    "newman": "^6.2.3"
+    "@biomejs/biome": "2.6.10"
   },
   "allowScripts": {
     "esbuild@0.18.20": true,

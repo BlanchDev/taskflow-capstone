@@ -306,6 +306,14 @@ Migration dosyaları `packages/database/migrations` dizininde saklanmaktadır.
 
 Migration işlemleri mevcut sürümde API başlangıcında otomatik olarak çalıştırılmamaktadır.
 
+Migration geçmişini kontrol etmek için:
+
+```bash
+npm exec -w @taskflow/database -- drizzle-kit check
+```
+
+Drizzle Kit'in eski transitif esbuild bağımlılığı root `package.json` içerisinde `0.25.12` sürümüne override edilmiştir. Temiz kurulum sonrasında migration kontrolü ve migration üretim komutu başarıyla doğrulanmıştır. Override ve deprecated loader paketleri sonraki Drizzle Kit güncellemelerinde yeniden değerlendirilmelidir.
+
 ## 11. Seed Data
 
 Geliştirme ve otomatik test süreçlerinde kullanılmak üzere başlangıç verileri oluşturulmuştur.
@@ -336,7 +344,13 @@ Seed verilerinin oluşturulması:
 npm run db:seed -w @taskflow/database
 ```
 
-Seed işlemi tekrar çalıştırılabilir şekilde tasarlanmıştır. Postman ve Newman testlerinin bir bölümü bu başlangıç verilerini temel almaktadır.
+Seed işlemi tekrar çalıştırılabilir şekilde tasarlanmıştır. Postman Collection ve native Node.js API entegrasyon testlerinin bir bölümü bu başlangıç verilerini temel alır.
+
+Demo proje kimliği `10000000-0000-4000-8000-000000000001` olarak sabittir. Kullanıcı UUID'leri veri tabanı ilk kez seed edildiğinde üretilir ve farklı kurulumlarda değişebilir. Testler proje üyeleri endpoint'i üzerinden owner ve member kimliklerini dinamik olarak çözümler; frontend de kullanıcı kimliklerini sabit kodlamamalıdır.
+
+Seed işlemi veri tabanını sıfırlamaz. Mevcut veriler üzerinde tekrar çalıştırılması, değiştirilmiş demo görevlerinin otomatik olarak eski haline dönmesini garanti etmez. Native testlerin sıralama ve üyelik kontrolleri üç demo görevini ve üç demo üyeyi bekler. Testler yalnızca bu koşulları sağlayan yerel geliştirme veya ayrılmış test veri tabanında çalıştırılmalıdır.
+
+Otomatik CRUD ve boş güncelleme testleri kendi geçici görevlerini oluşturur. Kaydedilmiş görev kimlikleri test sonrasında temizlenir; işlem zorla durdurulursa veya ağ hatası oluşursa geçici kayıt kalabilir.
 
 ## 12. Docker ve Veri Kalıcılığı
 
@@ -362,7 +376,9 @@ API container'ı PostgreSQL servisine Docker ağı üzerinden `postgres:5432` ad
 
 Yerel geliştirme araçları ise `localhost:5432` adresini kullanmaktadır.
 
-Veri tabanı bağlantı bilgileri environment değişkenleri üzerinden yönetilmekte, gerçek bağlantı şifreleri Git deposuna dahil edilmemektedir.
+Yerel araçlar root `.env` dosyasındaki `DATABASE_URL` değişkenini kullanır. Docker Compose, `DATABASE_URL_DOCKER` değerini API container'ına `DATABASE_URL` olarak aktarır. Gerçek bağlantı şifreleri Git deposuna dahil edilmemelidir.
+
+`docker compose down` varsayılan olarak named volume'u korur. `docker compose down -v` ise volume'u ve içindeki verileri silebilir; test çalıştırmak veya bağımlılık güncellemek için kullanılmamalıdır.
 
 ## 13. Sonuç
 

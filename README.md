@@ -8,7 +8,9 @@
 ![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
 ![Postman](https://img.shields.io/badge/Postman-FF6C37?logo=postman&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Tests](https://img.shields.io/badge/Tests-56%2F56_Passed-brightgreen)
+![React](https://img.shields.io/badge/React-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tests](https://img.shields.io/badge/API_tests-25%2F25_Passed-brightgreen)
 
 Modern, modüler ve test edilebilir bir proje ve görev yönetimi uygulaması.
 
@@ -16,19 +18,23 @@ TaskFlow, görevlerin oluşturulmasını, ekip üyelerine atanmasını, öncelik
 
 ## Proje Durumu
 
-| Bileşen               | Durum               |
-| --------------------- | ------------------- |
-| Backend REST API      | Tamamlandı          |
-| Veri tabanı altyapısı | Tamamlandı          |
-| Docker altyapısı      | Tamamlandı          |
-| Otomatik API testleri | 56/56 başarılı      |
-| Frontend              | Geliştirme planında |
+| Bileşen | Durum |
+| --- | --- |
+| Backend REST API | Tamamlandı; yerel ve Docker ortamında doğrulandı |
+| Veri tabanı altyapısı | Tamamlandı |
+| Docker altyapısı | Tamamlandı; API ve PostgreSQL sağlık kontrolleri başarılı |
+| Otomatik API testleri | 24 senaryo, ana test dahil 25/25 başarılı |
+| Ortak API tipleri | `@taskflow/shared` paketi oluşturuldu |
+| Frontend | Geliştirme aşamasında; React, SCSS tema sistemi ve HTTP istemcisi hazır |
+| Canlı frontend dağıtımı | Henüz tamamlanmadı |
+
+Frontend tarafında görev listeleme, oluşturma, düzenleme ve silme ekranları henüz tamamlanmamıştır.
 
 ## Özellikler
 
 - Görev oluşturma, görüntüleme, güncelleme ve silme.
 - Proje ve kullanıcı listeleme.
-- Proje üyelikleri ve görev atama.
+- Proje üyeliklerinin görüntülenmesi ve ekip üyelerine görev atama.
 - Görev durumu ve öncelik yönetimi.
 - Filtreleme, arama, sıralama ve sayfalama.
 - Görev istatistikleri ve tamamlanma oranı.
@@ -39,24 +45,31 @@ TaskFlow, görevlerin oluşturulmasını, ekip üyelerine atanmasını, öncelik
 - Health check endpoint'i.
 - Graceful shutdown.
 - Docker Compose desteği.
-- Otomatik API testleri.
+- Otomatik API entegrasyon testleri.
+- Frontend için SCSS design tokenları, açık/koyu tema ve ortak HTTP istemcisi.
 
 ## Teknoloji Yığını
 
-| Teknoloji        | Kullanım Alanı        |
-| ---------------- | --------------------- |
-| Node.js          | Runtime               |
-| TypeScript       | Tip güvenliği         |
-| Express.js 5     | REST API              |
-| PostgreSQL 17    | Veri tabanı           |
-| Drizzle ORM      | Veri tabanı erişimi   |
-| Drizzle Kit      | Migration yönetimi    |
-| Zod              | Veri doğrulama        |
-| TSX              | TypeScript runtime    |
-| npm Workspaces   | Monorepo yönetimi     |
-| Biome            | Linting ve formatting |
-| Docker Compose   | Container yönetimi    |
-| Postman & Newman | API testleri          |
+| Teknoloji           | Kullanım Alanı                    |
+| ------------------- | --------------------------------- |
+| Node.js             | Runtime                           |
+| TypeScript          | Tip güvenliği                     |
+| Express.js 5        | REST API                          |
+| PostgreSQL 17       | Veri tabanı                       |
+| Drizzle ORM         | Veri tabanı erişimi               |
+| Drizzle Kit         | Migration yönetimi                |
+| Zod                 | Veri doğrulama                    |
+| TSX                 | TypeScript runtime                |
+| npm Workspaces      | Monorepo yönetimi                 |
+| Biome               | Linting ve formatting             |
+| Docker Compose      | Container yönetimi                |
+| Postman             | Manuel API testleri               |
+| Node.js Test Runner | Otomatik API entegrasyon testleri |
+| React | Frontend bileşenleri |
+| Vite | Frontend geliştirme sunucusu ve build |
+| Sass / SCSS Modules | Tasarım sistemi ve bileşen stilleri |
+| Lucide React | Arayüz ikonları |
+| Native Fetch API | HTTP istemcisi ve entegrasyon testleri |
 
 ## Proje Yapısı
 
@@ -64,14 +77,16 @@ TaskFlow, görevlerin oluşturulmasını, ekip üyelerine atanmasını, öncelik
 taskflow-capstone/
 ├── apps/
 │   ├── api/                  # Express REST API
-│   └── web/                  # Frontend workspace alanı
+│   │   ├── src/
+│   │   └── tests/            # Native API entegrasyon testleri
+│   └── web/                  # React + Vite frontend
 ├── packages/
 │   ├── database/             # PostgreSQL ve Drizzle ORM
-│   └── shared/               # Ortak kodlar için ayrılan alan
+│   └── shared/               # Ortak HTTP veri sözleşmeleri
 ├── docs/
 │   └── backend/
 │       ├── postman/
-│       ├── screenshots/
+│       ├── tests/            # TAP ve npm audit raporları
 │       ├── introduction.md
 │       ├── architecture.md
 │       ├── database.md
@@ -90,7 +105,7 @@ taskflow-capstone/
 
 ```mermaid
 flowchart TD
-    Client["HTTP Client"]
+    Client["React / HTTP Client"]
     API["Express API"]
     Router["Router"]
     Validation["Validation Middleware"]
@@ -174,7 +189,7 @@ Gerçek environment dosyaları Git deposuna dahil edilmemelidir.
 ### 4. PostgreSQL servisini başlatın
 
 ```bash
-docker compose up -d postgres
+docker compose up -d --wait postgres
 ```
 
 Servis durumunu kontrol edin:
@@ -216,7 +231,7 @@ npm run dev -w @taskflow/api
 #### Seçenek B — Docker
 
 ```bash
-docker compose up -d --build
+docker compose up -d --build --wait
 ```
 
 Her iki yöntem de aynı PostgreSQL servisini kullanmaktadır. Port çakışmasını önlemek için iki API çalıştırma yöntemi aynı anda kullanılmamalıdır.
@@ -228,6 +243,44 @@ API adresi:
 Health check:
 
 <http://127.0.0.1:3000/health>
+
+### 8. Frontend geliştirme sunucusunu başlatın
+
+`apps/web/.env.example` dosyasını aynı dizinde `.env.local` olarak kopyalayın.
+
+Windows PowerShell:
+
+```powershell
+Copy-Item apps/web/.env.example apps/web/.env.local
+```
+
+Linux / macOS:
+
+```bash
+cp apps/web/.env.example apps/web/.env.local
+```
+
+Örnek değer:
+
+```dotenv
+VITE_API_URL=http://127.0.0.1:3000/api/v1
+```
+
+`VITE_` ön ekli değerler tarayıcıya açılabilir; bu dosyada gizli anahtar veya veri tabanı şifresi bulunmamalıdır.
+
+```bash
+npm run dev -w @taskflow/web
+```
+
+Varsayılan adres: <http://localhost:5173>. Vite farklı bir port seçerse terminaldeki adresi ve CORS yapılandırmasını kontrol edin.
+
+Frontend production çıktısı oluşturmak için:
+
+```bash
+npm run build -w @taskflow/web
+```
+
+Çıktı `apps/web/dist/` dizinine alınır. Bu komut dağıtım gerçekleştirmez.
 
 ## REST API Endpoints
 
@@ -300,60 +353,90 @@ Detaylı şema için [Veri Tabanı Tasarımı](docs/backend/database.md) belgesi
 
 ## Testler
 
-API testleri Postman ve Newman kullanılarak hazırlanmıştır.
+Postman Collection, manuel API doğrulaması ve endpoint gösterimleri için korunmaktadır. Otomatik entegrasyon testleri Node.js'in yerleşik `node:test`, `node:assert/strict` ve `fetch()` özellikleriyle çalışır. TypeScript test dosyaları TSX ile yürütülür; ek bir harici test runner paketi kullanılmaz.
 
-API çalışır durumdayken:
+### Testleri çalıştırma
+
+API ve PostgreSQL çalışır durumda olmalıdır. Testleri yalnızca demo seed verileriyle hazırlanmış yerel geliştirme veya test veri tabanında çalıştırın. Sıralama senaryosu tam olarak üç seed görevi, üyelik senaryosu ise üç demo üyeyi bekler. Başka görevler eklenmiş bir veri tabanında bu kontroller başarısız olabilir.
 
 ```bash
+npm run typecheck:tests -w @taskflow/api
 npm run test:api
 ```
 
-### Test Sonuçları
+| Test grubu | Senaryo |
+| --- | ---: |
+| Tasks | 11 |
+| Users | 2 |
+| Projects | 3 |
+| Validation & Errors | 6 |
+| System | 2 |
+| **Toplam** | **24** |
 
-| Test Grubu          | Request | Başarılı Assertion |
-| ------------------- | ------: | -----------------: |
-| System              |       2 |                  5 |
-| Tasks               |      11 |                 25 |
-| Users               |       2 |                  5 |
-| Projects            |       3 |                  8 |
-| Validation & Errors |       6 |                 13 |
-| **Toplam**          |  **24** |             **56** |
+### Son doğrulanan sonuç (12 Aralık 2026)
 
-Son doğrulanan Newman test çalıştırması:
+| Metrik | Sonuç |
+| --- | ---: |
+| Alt test / senaryo | 24 |
+| Ana test dahil toplam | 25 |
+| Başarılı | 25 |
+| Başarısız | 0 |
+| Atlanan / iptal edilen | 0 |
+| Docker API test çalıştırması | 627,53 ms |
 
-- Başarılı assertion: 56
-- Başarısız assertion: 0
-- Başarı oranı: %100
-- Ortalama yanıt süresi: 14 ms
-- Toplam test süresi: 1,377 saniye
+Testler yerel API ve Docker üzerinde çalışan API ile başarıyla doğrulanmıştır. Kullanıcı UUID'leri dinamik olarak çözümlenir. Testler kendi geçici görevlerini oluşturur ve kaydedilen görev kimliklerini temizleme aşamasında kullanır. Süreç zorla sonlandırılırsa veya oluşturma yanıtı alınamazsa geçici kayıt kalabilir.
 
-Yanıt süreleri yerel geliştirme ortamında gerçekleştirilen test çalıştırmasına aittir ve kapsamlı bir performans benchmark sonucu değildir.
+- [Postman Collection](docs/backend/postman/TaskFlow-API.postman_collection.json)
+- [Güncel entegrasyon test raporu (TAP)](docs/backend/tests/integration-results.tap)
 
-Testlerin bir bölümü demo seed verilerine bağlıdır.
+Postman ekran görüntüleri teslim öncesi ayrıca hazırlanmalıdır. Önceki Newman çalıştırmaları güncel native test sonuçlarından ayrı değerlendirilir.
 
-### Postman Collection
+## Bağımlılık Güvenliği
 
-[Collection dosyası](docs/backend/postman/TaskFlow.fixed.postman_collection.json)
+12 Aralık 2026 tarihinde yerel monorepoda gerçekleştirilen `npm audit` ve `npm audit --omit=dev` kontrollerinde sıfır bilinen npm güvenlik açığı raporlanmıştır.
 
-[JSON test raporu](docs/backend/postman/test-results.json)
+| Aşama | Audit kaydı |
+| --- | ---: |
+| İlk denetim | 23 |
+| esbuild uyumsuzluğu ve eski transitif sürüm düzeltildikten sonra | 19 |
+| Newman kaldırıldıktan sonra | 0 |
 
-[Test ekran görüntüleri](docs/backend/screenshots/)
+- Drizzle Kit'in eski `@esbuild-kit/core-utils` bağımlılığı için root `package.json` içinde kapsamı sınırlandırılmış `esbuild: 0.25.12` override'ı kullanılır.
+- Vite için frontend workspace'inde `esbuild@0.28.2` sabitlenmiştir.
+- Newman kaldırılmış, Postman Collection korunmuş ve otomatik testler Node.js Test Runner'a taşınmıştır.
+- Lockfile yeniden oluşturulmuş ve temiz kurulum doğrulanmıştır. Drizzle Kit'in eski loader paketleri hâlâ deprecated durumdadır; sonraki güncellemelerde override yeniden değerlendirilmelidir.
+
+```bash
+npm audit
+npm audit --omit=dev
+```
+
+Raporlar: [Tüm bağımlılıklar](docs/backend/tests/security-audit.json) · [Production bağımlılıkları](docs/backend/tests/production-security-audit.json).
+
+Bu sonuçlar denetim anındaki bilinen npm açıklarını ifade eder; uygulama güvenliği veya container işletim sistemi paketleri için kapsamlı bir güvenlik garantisi değildir.
 
 ## Geliştirme Komutları
 
-| Komut                                     | Açıklama                         |
-| ----------------------------------------- | -------------------------------- |
-| npm ci                                    | Bağımlılıkları yükle             |
-| npm run dev -w @taskflow/api              | Geliştirme sunucusunu başlat     |
-| npm run start -w @taskflow/api            | API'yi başlat                    |
-| npm run typecheck -w @taskflow/api        | API tip kontrolü                 |
-| npm run typecheck -w @taskflow/database   | Database tip kontrolü            |
-| npm run db:test -w @taskflow/database     | Veri tabanı bağlantısını test et |
-| npm run db:generate -w @taskflow/database | Migration oluştur                |
-| npm run db:migrate -w @taskflow/database  | Migration uygula                 |
-| npm run db:seed -w @taskflow/database     | Başlangıç verilerini oluştur     |
-| npm run db:studio -w @taskflow/database   | Drizzle Studio'yu başlat         |
-| npm run test:api                          | Newman API testlerini çalıştır   |
+| Komut                                     | Açıklama                                    |
+| ----------------------------------------- | ------------------------------------------- |
+| npm ci                                    | Bağımlılıkları yükle                        |
+| npm run dev -w @taskflow/api              | Geliştirme sunucusunu başlat                |
+| npm run start -w @taskflow/api            | API'yi başlat                               |
+| npm run typecheck -w @taskflow/api        | API tip kontrolü                            |
+| npm run typecheck -w @taskflow/database   | Database tip kontrolü                       |
+| npm run db:test -w @taskflow/database     | Veri tabanı bağlantısını test et            |
+| npm run db:generate -w @taskflow/database | Migration oluştur                           |
+| npm run db:migrate -w @taskflow/database  | Migration uygula                            |
+| npm run db:seed -w @taskflow/database     | Başlangıç verilerini oluştur                |
+| npm run db:studio -w @taskflow/database   | Drizzle Studio'yu başlat                    |
+| npm run test:api                          | Native API entegrasyon testlerini çalıştır  |
+| npm run typecheck:tests -w @taskflow/api  | Test kodlarının tip kontrolünü gerçekleştir |
+| npm run typecheck --workspaces --if-present | Tüm workspace tip kontrolleri |
+| npm run dev -w @taskflow/web | Frontend geliştirme sunucusu |
+| npm run build -w @taskflow/web | Frontend production build |
+| npm run typecheck -w @taskflow/shared | Ortak sözleşmelerin tip kontrolü |
+| npm audit | Tüm npm bağımlılıklarını denetle |
+| npm audit --omit=dev | Production npm bağımlılıklarını denetle |
 
 ## Docker Komutları
 
@@ -371,14 +454,16 @@ Testlerin bir bölümü demo seed verilerine bağlıdır.
 
 ## Dokümantasyon
 
-| Belge                                                                             | Açıklama                      |
-| --------------------------------------------------------------------------------- | ----------------------------- |
-| [Proje Tanıtımı](docs/backend/introduction.md)                                    | Projenin amacı ve kapsamı     |
-| [Yazılım Mimarisi](docs/backend/architecture.md)                                  | Katmanlar ve sistem mimarisi  |
-| [Veri Tabanı Tasarımı](docs/backend/database.md)                                  | Şema, ilişkiler ve migration  |
-| [API Reference](docs/backend/api-reference.md)                                    | Endpoint ve HTTP sözleşmeleri |
-| [Postman Collection](docs/backend/postman/TaskFlow.fixed.postman_collection.json) | Otomatik API testleri         |
-| [Test Raporu](docs/backend/postman/test-results.json)                             | Newman test sonuçları         |
+| Belge                                                                             | Açıklama                                       |
+| --------------------------------------------------------------------------------- | ---------------------------------------------- |
+| [Proje Tanıtımı](docs/backend/introduction.md)                                    | Projenin amacı ve kapsamı                      |
+| [Yazılım Mimarisi](docs/backend/architecture.md)                                  | Katmanlar ve sistem mimarisi                   |
+| [Veri Tabanı Tasarımı](docs/backend/database.md)                                  | Şema, ilişkiler ve migration                   |
+| [API Reference](docs/backend/api-reference.md)                                    | Endpoint ve HTTP sözleşmeleri                  |
+| [Postman Collection](docs/backend/postman/TaskFlow-API.postman_collection.json) | Manuel API doğrulaması ve endpoint gösterimi |
+| [Entegrasyon Test Raporu](docs/backend/tests/integration-results.tap)             | Native API test sonuçları                      |
+| [Güvenlik Raporu](docs/backend/tests/security-audit.json)                         | Tüm npm bağımlılıklarının güvenlik denetimi    |
+| [Production Güvenlik Raporu](docs/backend/tests/production-security-audit.json)   | Production bağımlılıklarının güvenlik denetimi |
 
 ## Mevcut Sınırlamalar
 
@@ -386,7 +471,7 @@ Mevcut sürüm eğitim ve yerel geliştirme amaçlı hazırlanmıştır.
 
 Kimlik doğrulama, yetkilendirme ve rol tabanlı erişim kontrolü mevcut sürümün kapsamı dışındadır. Kullanıcı ve proje kaynakları salt okunur olarak sunulmaktadır.
 
-Migration ve seed işlemleri manuel olarak gerçekleştirilmektedir.
+Migration ve seed işlemleri manuel olarak gerçekleştirilmektedir. Frontend CRUD ekranları ve canlı dağıtım henüz tamamlanmamıştır.
 
 Kimlik doğrulama ve yetkilendirme mekanizmaları eklenmeden API'nin herkese açık production ortamında kullanılması önerilmez.
 
