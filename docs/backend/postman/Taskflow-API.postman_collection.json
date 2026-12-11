@@ -1195,7 +1195,62 @@
 				"type": "text/javascript",
 				"packages": {},
 				"exec": [
-					""
+					"const requestName = pm.info.requestName;\r",
+					"\r",
+					"const requiresUsers = [\r",
+					"  \"Create Task\",\r",
+					"  \"Get User by ID\"\r",
+					"].includes(requestName);\r",
+					"\r",
+					"if (requestName === \"Create Task\") {\r",
+					"  pm.collectionVariables.set(\"taskId\", \"\");\r",
+					"}\r",
+					"\r",
+					"if (requiresUsers) {\r",
+					"  pm.collectionVariables.set(\"userId\", \"\");\r",
+					"  pm.collectionVariables.set(\"assigneeId\", \"\");\r",
+					"\r",
+					"  const url = pm.variables.replaceIn(\r",
+					"    \"{{baseUrl}}{{apiPrefix}}/projects/{{projectId}}/members\"\r",
+					"  );\r",
+					"\r",
+					"  pm.sendRequest(url, (error, response) => {\r",
+					"    if (error) {\r",
+					"      throw new Error(`Test initialization failed: ${error.message}`);\r",
+					"    }\r",
+					"\r",
+					"    if (response.code !== 200) {\r",
+					"      throw new Error(\r",
+					"        `Could not load project members: HTTP ${response.code}`\r",
+					"      );\r",
+					"    }\r",
+					"\r",
+					"    const result = response.json();\r",
+					"\r",
+					"    if (!result.success || !Array.isArray(result.data)) {\r",
+					"      throw new Error(\"Invalid project members response\");\r",
+					"    }\r",
+					"\r",
+					"    const owner = result.data.find(\r",
+					"      (member) => member.role === \"owner\"\r",
+					"    );\r",
+					"\r",
+					"    const member = result.data.find(\r",
+					"      (member) => member.role === \"member\"\r",
+					"    );\r",
+					"\r",
+					"    if (!owner?.user?.id || !member?.user?.id) {\r",
+					"      throw new Error(\"Required seed members could not be found\");\r",
+					"    }\r",
+					"\r",
+					"    pm.collectionVariables.set(\"userId\", owner.user.id);\r",
+					"    pm.collectionVariables.set(\"assigneeId\", member.user.id);\r",
+					"\r",
+					"    console.log(\"[INIT] Project members resolved\");\r",
+					"    console.log(\"[INIT] userId:\", owner.user.id);\r",
+					"    console.log(\"[INIT] assigneeId:\", member.user.id);\r",
+					"  });\r",
+					"}"
 				]
 			}
 		},
@@ -1225,16 +1280,15 @@
 		},
 		{
 			"key": "userId",
-			"value": "5c09ea21-4863-475b-8b13-77d739b33ae1"
+			"value": ""
 		},
 		{
 			"key": "assigneeId",
-			"value": "58b14bd9-0354-4755-a912-ec86ed4a5b88"
+			"value": ""
 		},
 		{
 			"key": "taskId",
-			"value": "",
-			"type": "default"
+			"value": ""
 		}
 	]
 }
