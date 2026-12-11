@@ -1,0 +1,42 @@
+@use "tokens";
+@use "themes";
+@use "reset";
+@use "mixins" as m;
+
+html {
+  font-family: var(--font-sans);
+  font-size: 100%;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-normal);
+  line-height: var(--leading-normal);
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+:focus-visible {
+  @include m.focus-ring;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
+    scroll-behavior: auto;
+  }
+}

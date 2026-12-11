@@ -1,0 +1,86 @@
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  // Backgrounds
+  --color-background: #09090b;
+  --color-surface: #18181b;
+  --color-surface-hover: #27272a;
+  --color-surface-active: #3f3f46;
+  --color-input: #18181b;
+
+  // Text
+  --color-text: #fafafa;
+  --color-text-secondary: #d4d4d8;
+  --color-text-muted: #a1a1aa;
+
+  // Borders
+  --color-border: #27272a;
+  --color-border-strong: #3f3f46;
+
+  // Brand
+  --color-primary: #8b5cf6;
+  --color-primary-hover: #7c3aed;
+  --color-primary-text: #c4b5fd;
+  --color-primary-soft: rgb(139 92 246 / 12%);
+  --color-on-primary: #09090b;
+
+  // Semantic colors
+  --color-success: #4ade80;
+  --color-success-soft: rgb(34 197 94 / 12%);
+
+  --color-warning: #fbbf24;
+  --color-warning-soft: rgb(245 158 11 / 12%);
+
+  --color-danger: #f87171;
+  --color-danger-soft: rgb(239 68 68 / 12%);
+
+  --color-info: #60a5fa;
+  --color-info-soft: rgb(59 130 246 / 12%);
+
+  // Effects
+  --color-overlay: rgb(0 0 0 / 65%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 20%);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 25%);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 35%);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-background: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-hover: #f4f4f5;
+  --color-surface-active: #e4e4e7;
+  --color-input: #ffffff;
+
+  --color-text: #18181b;
+  --color-text-secondary: #3f3f46;
+  --color-text-muted: #52525b;
+
+  --color-border: #e4e4e7;
+  --color-border-strong: #d4d4d8;
+
+  --color-primary: #7c3aed;
+  --color-primary-hover: #6d28d9;
+  --color-primary-text: #6d28d9;
+  --color-primary-soft: rgb(124 58 237 / 10%);
+  --color-on-primary: #ffffff;
+
+  --color-success: #15803d;
+  --color-success-soft: rgb(22 163 74 / 10%);
+
+  --color-warning: #a16207;
+  --color-warning-soft: rgb(217 119 6 / 10%);
+
+  --color-danger: #b91c1c;
+  --color-danger-soft: rgb(220 38 38 / 10%);
+
+  --color-info: #1d4ed8;
+  --color-info-soft: rgb(37 99 235 / 10%);
+
+  --color-overlay: rgb(0 0 0 / 40%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 5%);
+  --shadow-md: 0 4px 12px rgb(0 0 0 / 8%);
+  --shadow-lg: 0 16px 40px rgb(0 0 0 / 12%);
+}
