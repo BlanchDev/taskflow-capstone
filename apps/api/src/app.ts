@@ -2,7 +2,9 @@ import express from "express";
 
 import { errorMiddleware } from "./middlewares/error.middleware.ts";
 import { loggerMiddleware } from "./middlewares/logger.middleware.ts";
+import { projectsRouter } from "./modules/projects/projects.routes.ts";
 import { tasksRouter } from "./modules/tasks/tasks.routes.ts";
+import { usersRouter } from "./modules/users/users.routes.ts";
 import { healthRouter } from "./routes/health.routes.ts";
 import { AppError } from "./utils/app-error.ts";
 
@@ -25,6 +27,8 @@ app.use("/health", healthRouter);
 
 // API Routes
 app.use("/api/v1/tasks", tasksRouter);
+app.use("/api/v1/users", usersRouter);
+app.use("/api/v1/projects", projectsRouter);
 
 // Not found handler
 app.use((_req, _res, next) => {

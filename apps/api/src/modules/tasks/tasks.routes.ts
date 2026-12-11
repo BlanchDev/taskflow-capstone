@@ -1,16 +1,31 @@
 import { Router } from "express";
 
+import { validate } from "../../middlewares/validate.middleware.ts";
+import { idParamsSchema } from "../../schemas/common.schema.ts";
+
 import * as tasksController from "./tasks.controller.ts";
-import { validateCreateTask, validateUpdateTask } from "./tasks.validation.ts";
+import { createTaskSchema, listTasksSchema, updateTaskSchema } from "./tasks.validation.ts";
 
 export const tasksRouter = Router();
 
-tasksRouter.get("/", tasksController.findAll);
+const validateTaskId = validate("params", idParamsSchema, {
+  code: "INVALID_ID",
+  message: "Invalid task ID",
+});
+
+tasksRouter.get("/", validate("query", listTasksSchema), tasksController.findAll);
+
 tasksRouter.get("/statistics", tasksController.getStatistics);
-tasksRouter.get("/:id", tasksController.findById);
 
-tasksRouter.post("/", validateCreateTask, tasksController.create);
+tasksRouter.get("/:id", validateTaskId, tasksController.findById);
 
-tasksRouter.patch("/:id", validateUpdateTask, tasksController.update);
+tasksRouter.post("/", validate("body", createTaskSchema), tasksController.create);
 
-tasksRouter.delete("/:id", tasksController.remove);
+tasksRouter.patch(
+  "/:id",
+  validate("body", updateTaskSchema),
+  validateTaskId,
+  tasksController.update,
+);
+
+tasksRouter.delete("/:id", validateTaskId, tasksController.remove);
