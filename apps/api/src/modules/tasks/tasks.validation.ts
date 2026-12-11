@@ -60,3 +60,22 @@ const validateBody = (schema: z.ZodType): RequestHandler => {
 
 export const validateCreateTask = validateBody(createTaskSchema);
 export const validateUpdateTask = validateBody(updateTaskSchema);
+
+export const listTasksSchema = z.strictObject({
+  status: taskFieldsSchema.shape.status.optional(),
+  priority: taskFieldsSchema.shape.priority.optional(),
+
+  search: z.string().trim().min(1).max(200).optional(),
+
+  assigneeId: z.uuid().optional(),
+  projectId: z.uuid().optional(),
+
+  page: z.coerce.number().int().min(1).max(1000000).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(10),
+
+  sortBy: z.enum(["createdAt", "updatedAt", "title", "priority"]).default("createdAt"),
+
+  sortOrder: z.enum(["asc", "desc"]).default("desc"),
+});
+
+export type ListTasksInput = z.infer<typeof listTasksSchema>;
