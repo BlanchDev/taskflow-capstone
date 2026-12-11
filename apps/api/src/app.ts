@@ -1,5 +1,6 @@
 import express from "express";
 
+import { corsMiddleware } from "./middlewares/cors.middleware.ts";
 import { errorMiddleware } from "./middlewares/error.middleware.ts";
 import { loggerMiddleware } from "./middlewares/logger.middleware.ts";
 import { projectsRouter } from "./modules/projects/projects.routes.ts";
@@ -13,6 +14,7 @@ export const app = express();
 app.disable("x-powered-by");
 
 app.use(loggerMiddleware);
+app.use(corsMiddleware);
 app.use(express.json());
 
 app.get("/", (_req, res) => {
