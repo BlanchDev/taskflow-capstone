@@ -1,19 +1,48 @@
+# Dependencies
 node_modules
 **/node_modules
-dist
-**/dist
-coverage
-**/coverage
 
+# Build outputs
+**/dist
+**/out
+**/build
+**/coverage
+**/*.tsbuildinfo
+
+# Git
 .git
 .github
-.vscode
 
+# IDEs
+.vscode
+.idea
+
+# Environment variables
 .env
 .env.*
 **/.env
 **/.env.*
-*.log
-**/*.log
 
+# Logs
+**/*.log
+**/logs
+
+# Caches
+**/.cache
+**/.vite
+
+# Database backups
+**/backups
+**/*.dump
+**/*.backup
+
+# Private keys
+**/*.pem
+**/*.key
+
+# Documentation
 docs
+
+# Operating systems
+**/.DS_Store
+**/Thumbs.db
