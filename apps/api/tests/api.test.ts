@@ -186,11 +186,20 @@ test("TaskFlow API Integration Tests", async (t) => {
 
   await t.test("Sort Tasks", async () => {
     const { data } = await requestJson<PaginatedResponse<Task>>(
-      `${TASKS}?sortBy=title&sortOrder=asc`,
+      `${TASKS}?sortBy=title&sortOrder=asc&page=1&limit=100`,
     );
 
-    const titles = data.map((task) => task.title);
+    const seedTaskIds = new Set([
+      "20000000-0000-4000-8000-000000000001",
+      "20000000-0000-4000-8000-000000000002",
+      "20000000-0000-4000-8000-000000000003",
+    ]);
 
+    const seedTasks = data.filter((task) => seedTaskIds.has(task.id));
+
+    const titles = seedTasks.map((task) => task.title);
+
+    assert.equal(seedTasks.length, SEED_TASK_TITLES.length);
     assert.deepEqual(titles, SEED_TASK_TITLES);
   });
 
