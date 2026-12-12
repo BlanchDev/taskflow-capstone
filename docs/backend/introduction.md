@@ -28,24 +28,24 @@ Geliştirme sürecinde kod kalitesi, veri bütünlüğü, hata yönetimi, katman
 
 ## 4. Kullanılan Teknolojiler
 
-| Teknoloji           | Kullanım Amacı                          |
-| ------------------- | --------------------------------------- |
-| Node.js             | JavaScript çalışma ortamı               |
-| TypeScript          | Statik tip kontrolü                     |
-| Express.js 5        | REST API geliştirme                     |
-| PostgreSQL 17       | İlişkisel veri tabanı                   |
-| Drizzle ORM         | Veri tabanı işlemleri ve şema yönetimi  |
-| Zod                 | Veri doğrulama                          |
-| TSX                 | TypeScript kodlarının çalıştırılması    |
-| npm Workspaces      | Monorepo paket yönetimi                 |
-| Biome               | Kod biçimlendirme ve statik analiz      |
-| Docker              | Container tabanlı çalışma ortamı        |
-| Docker Compose      | Servis organizasyonu                    |
-| Postman             | API testleri                            |
-| Node.js Test Runner | Otomatik API entegrasyon testleri       |
-| React ve Vite       | Görev, proje, ekip ve ayarlar arayüzü   |
-| SCSS Modules        | Tema ve bileşen stilleri                |
-| Git & GitHub        | Versiyon kontrolü                       |
+| Teknoloji           | Kullanım Amacı                         |
+| ------------------- | -------------------------------------- |
+| Node.js             | JavaScript çalışma ortamı              |
+| TypeScript          | Statik tip kontrolü                    |
+| Express.js 5        | REST API geliştirme                    |
+| PostgreSQL 17       | İlişkisel veri tabanı                  |
+| Drizzle ORM         | Veri tabanı işlemleri ve şema yönetimi |
+| Zod                 | Veri doğrulama                         |
+| TSX                 | TypeScript kodlarının çalıştırılması   |
+| npm Workspaces      | Monorepo paket yönetimi                |
+| Biome               | Kod biçimlendirme ve statik analiz     |
+| Docker              | Container tabanlı çalışma ortamı       |
+| Docker Compose      | Servis organizasyonu                   |
+| Postman             | API testleri                           |
+| Node.js Test Runner | Otomatik API entegrasyon testleri      |
+| React ve Vite       | Görev, proje, ekip ve ayarlar arayüzü  |
+| SCSS Modules        | Tema ve bileşen stilleri               |
+| Git & GitHub        | Versiyon kontrolü                      |
 
 ## 5. Yazılım Mimarisi
 
@@ -67,8 +67,6 @@ REST API, Postman ile manuel doğrulama ve Node.js'in yerleşik test runner alty
 | Test başarı oranı           |  %100 |
 
 Otomatik entegrasyon testleri görev CRUD işlemlerini, mevcut kullanıcı ve proje okuma endpoint'lerini, veri doğrulamayı, filtrelemeyi, sayfalamayı, veri tabanı ilişkilerini, istatistik hesaplamalarını ve hata senaryolarını kapsamaktadır. Yeni kullanıcı/proje oluşturma ve proje üyesi ekleme endpoint'leri bu test paketine henüz eklenmemiştir. Testler yerel ve Docker API ortamlarında 12 Aralık 2026 tarihinde başarıyla çalıştırılmıştır.
-
-Bağımlılık iyileştirmeleri kapsamında eski esbuild sürümü düzeltilmiş ve Newman otomatik test bağımlılığı kaldırılmıştır. Yerel monorepo `npm audit` ve `npm audit --omit=dev` denetimleri aynı tarihte sıfır bilinen npm güvenlik açığı raporlamıştır. Bu sonuç tüm uygulamanın güvenli olduğunu garanti etmez. Postman Collection teslim ve manuel doğrulama için korunmaktadır.
 
 Ayrıntılı test ve güvenlik raporları [yazılım mimarisi](architecture.md) belgesinde listelenmiştir.
 

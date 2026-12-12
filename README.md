@@ -18,15 +18,15 @@ TaskFlow, görevlerin oluşturulmasını, ekip üyelerine atanmasını, öncelik
 
 ## Proje Durumu
 
-| Bileşen                 | Durum                                                                   |
-| ----------------------- | ----------------------------------------------------------------------- |
-| Backend REST API        | Tamamlandı; yerel ve Docker ortamında doğrulandı                        |
-| Veri tabanı altyapısı   | Tamamlandı                                                              |
-| Docker altyapısı        | PostgreSQL, API ve Nginx frontend servisleri Compose ile çalışır         |
-| Otomatik API testleri   | 24 senaryo, ana test dahil 25/25 başarılı                               |
-| Ortak API tipleri       | `@taskflow/shared` paketi oluşturuldu                                   |
-| Frontend                | React görev, proje, ekip ve ayarlar ekranları hazır                    |
-| Canlı frontend dağıtımı | Henüz tamamlanmadı                                                      |
+| Bileşen                 | Durum                                                            |
+| ----------------------- | ---------------------------------------------------------------- |
+| Backend REST API        | Tamamlandı; yerel ve Docker ortamında doğrulandı                 |
+| Veri tabanı altyapısı   | Tamamlandı                                                       |
+| Docker altyapısı        | PostgreSQL, API ve Nginx frontend servisleri Compose ile çalışır |
+| Otomatik API testleri   | 24 senaryo, ana test dahil 25/25 başarılı                        |
+| Ortak API tipleri       | `@taskflow/shared` paketi oluşturuldu                            |
+| Frontend                | React görev, proje, ekip ve ayarlar ekranları hazır              |
+| Canlı frontend dağıtımı | Henüz tamamlanmadı                                               |
 
 ## Özellikler
 
@@ -51,28 +51,28 @@ TaskFlow, görevlerin oluşturulmasını, ekip üyelerine atanmasını, öncelik
 
 ## Teknoloji Yığını
 
-| Teknoloji           | Kullanım Alanı                         |
-| ------------------- | -------------------------------------- |
-| Node.js             | Runtime                                |
-| TypeScript          | Tip güvenliği                          |
-| Express.js 5        | REST API                               |
-| PostgreSQL 17       | Veri tabanı                            |
-| Drizzle ORM         | Veri tabanı erişimi                    |
-| Drizzle Kit         | Migration yönetimi                     |
-| Zod                 | Veri doğrulama                         |
-| TSX                 | TypeScript runtime                     |
-| npm Workspaces      | Monorepo yönetimi                      |
-| Biome               | Linting ve formatting                  |
+| Teknoloji           | Kullanım Alanı                                 |
+| ------------------- | ---------------------------------------------- |
+| Node.js             | Runtime                                        |
+| TypeScript          | Tip güvenliği                                  |
+| Express.js 5        | REST API                                       |
+| PostgreSQL 17       | Veri tabanı                                    |
+| Drizzle ORM         | Veri tabanı erişimi                            |
+| Drizzle Kit         | Migration yönetimi                             |
+| Zod                 | Veri doğrulama                                 |
+| TSX                 | TypeScript runtime                             |
+| npm Workspaces      | Monorepo yönetimi                              |
+| Biome               | Linting ve formatting                          |
 | Docker Compose      | PostgreSQL, API ve frontend container yönetimi |
-| Postman             | Manuel API testleri                    |
-| Node.js Test Runner | Otomatik API entegrasyon testleri      |
-| React               | Frontend bileşenleri                   |
-| Vite                | Frontend geliştirme sunucusu ve build  |
-| React Router DOM    | Sayfa yönlendirme                      |
-| TanStack Query      | API sorguları ve mutation cache'i      |
-| Sass / SCSS Modules | Tasarım sistemi ve bileşen stilleri    |
-| Lucide React        | Arayüz ikonları                        |
-| Native Fetch API    | HTTP istemcisi ve entegrasyon testleri |
+| Postman             | Manuel API testleri                            |
+| Node.js Test Runner | Otomatik API entegrasyon testleri              |
+| React               | Frontend bileşenleri                           |
+| Vite                | Frontend geliştirme sunucusu ve build          |
+| React Router DOM    | Sayfa yönlendirme                              |
+| TanStack Query      | API sorguları ve mutation cache'i              |
+| Sass / SCSS Modules | Tasarım sistemi ve bileşen stilleri            |
+| Lucide React        | Arayüz ikonları                                |
+| Native Fetch API    | HTTP istemcisi ve entegrasyon testleri         |
 
 ## Proje Yapısı
 
@@ -426,30 +426,6 @@ Testler yerel API ve Docker üzerinde çalışan API ile başarıyla doğrulanm�
 - [Güncel entegrasyon test raporu (TAP)](docs/backend/tests/integration-results.tap)
 
 Postman ekran görüntüleri teslim öncesi ayrıca hazırlanmalıdır. Önceki Newman çalıştırmaları güncel native test sonuçlarından ayrı değerlendirilir.
-
-## Bağımlılık Güvenliği
-
-12 Aralık 2026 tarihinde yerel monorepoda gerçekleştirilen `npm audit` ve `npm audit --omit=dev` kontrollerinde sıfır bilinen npm güvenlik açığı raporlanmıştır.
-
-| Aşama                                                            | Audit kaydı |
-| ---------------------------------------------------------------- | ----------: |
-| İlk denetim                                                      |          23 |
-| esbuild uyumsuzluğu ve eski transitif sürüm düzeltildikten sonra |          19 |
-| Newman kaldırıldıktan sonra                                      |           0 |
-
-- Drizzle Kit'in eski `@esbuild-kit/core-utils` bağımlılığı için root `package.json` içinde kapsamı sınırlandırılmış `esbuild: 0.25.12` override'ı kullanılır.
-- Vite için frontend workspace'inde `esbuild@0.28.2` sabitlenmiştir.
-- Newman kaldırılmış, Postman Collection korunmuş ve otomatik testler Node.js Test Runner'a taşınmıştır.
-- Lockfile yeniden oluşturulmuş ve temiz kurulum doğrulanmıştır. Drizzle Kit'in eski loader paketleri hâlâ deprecated durumdadır; sonraki güncellemelerde override yeniden değerlendirilmelidir.
-
-```bash
-npm audit
-npm audit --omit=dev
-```
-
-Raporlar: [Tüm bağımlılıklar](docs/backend/tests/security-audit.json) · [Production bağımlılıkları](docs/backend/tests/production-security-audit.json).
-
-Bu sonuçlar denetim anındaki bilinen npm açıklarını ifade eder; uygulama güvenliği veya container işletim sistemi paketleri için kapsamlı bir güvenlik garantisi değildir.
 
 ## Geliştirme Komutları
 

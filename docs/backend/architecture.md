@@ -34,13 +34,13 @@ taskflow-capstone/
 └── package-lock.json
 ```
 
-| Workspace         | Sorumluluk                                           |
-| ----------------- | ---------------------------------------------------- |
-| apps/api          | Express REST API                                     |
+| Workspace         | Sorumluluk                                                     |
+| ----------------- | -------------------------------------------------------------- |
+| apps/api          | Express REST API                                               |
 | apps/web          | React, Vite, SCSS Modules, sayfalar ve feature API istemcileri |
-| packages/database | Veri tabanı şemaları, ilişkiler ve bağlantı yönetimi |
-| packages/shared   | Ortak API veri sözleşmeleri ve tipler                |
-| docs              | Teknik dokümantasyon ve test çıktıları               |
+| packages/database | Veri tabanı şemaları, ilişkiler ve bağlantı yönetimi           |
+| packages/shared   | Ortak API veri sözleşmeleri ve tipler                          |
+| docs              | Teknik dokümantasyon ve test çıktıları                         |
 
 Dört aktif npm workspace bulunmaktadır. `@taskflow/web`, ortak tipleri `@taskflow/shared` üzerinden kullanır. API entegrasyon testleri de shared paketini geliştirme bağımlılığı olarak kullanır; API'nin production kaynak kodu henüz bu pakete bağlı değildir.
 
@@ -320,30 +320,7 @@ Testler seed verisine bağımlıdır: sıralama senaryosu üç başlangıç gör
 - [Postman Collection](postman/Taskflow-API.postman_collection.json)
 - [Native entegrasyon test raporu](tests/integration-results.tap)
 
-## 12. Bağımlılık Güvenliği
-
-İlk npm denetiminde 23 güvenlik kaydı bulunmuştur. Vite ile esbuild sürüm uyuşmazlığı ve Drizzle Kit'in eski transitif esbuild sürümü giderildikten sonra 19 kayıt kalmıştır. Kalan kayıtlar Newman bağımlılık ağacına aittir. Otomatik testler native Node.js altyapısına taşınarak Newman kaldırılmıştır.
-
-Root `package.json` içindeki kapsamı sınırlandırılmış override:
-
-```json
-"overrides": {
-  "@esbuild-kit/core-utils": {
-    "esbuild": "0.25.12"
-  }
-}
-```
-
-Frontend workspace'i `esbuild@0.28.2` sürümünü sabitler. Drizzle Kit ve TSX/Vite kendi uyumlu esbuild sürümlerini kullanır. Lockfile yeniden oluşturulmuş, temiz kurulum ve Drizzle Kit kontrolleri yapılmıştır. Override eski paketin orijinal sürüm aralığı dışına çıktığı için sürüm güncellemelerinde yeniden değerlendirilmelidir. `@esbuild-kit/esm-loader` ve `@esbuild-kit/core-utils` hâlâ deprecated paketlerdir.
-
-12 Aralık 2026 tarihli yerel monorepo denetimlerinde `npm audit` ve `npm audit --omit=dev` sıfır bilinen npm güvenlik açığı raporlamıştır.
-
-- [Tam npm audit raporu](tests/security-audit.json)
-- [Production npm audit raporu](tests/production-security-audit.json)
-
-Bu denetimler uygulamanın, container image'ının veya işletim sistemi paketlerinin tüm güvenlik risklerini kapsamaz.
-
-## 13. Mimari Sınırlamalar
+## 12. Mimari Sınırlamalar
 
 Mevcut sürümde authentication ve authorization mekanizmaları bulunmamaktadır. Proje üyelikleri ve roller veri modeli seviyesinde tanımlanmıştır.
 
