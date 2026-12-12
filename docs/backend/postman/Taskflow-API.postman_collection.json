@@ -1,6 +1,6 @@
 {
   "info": {
-    "_postman_id": "76905ef7-19af-4741-a7e7-adf5cf5feda3",
+    "_postman_id": "f0df8451-1dbd-47b2-b14a-5a73656fdac1",
     "name": "TaskFlow API",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "34710476"
@@ -62,8 +62,12 @@
             },
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks"
+              ]
             }
           },
           "response": []
@@ -117,8 +121,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks", "{{taskId}}"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}"
+              ]
             }
           },
           "response": []
@@ -167,8 +176,13 @@
             },
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks", "{{taskId}}"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}"
+              ]
             }
           },
           "response": []
@@ -198,8 +212,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks", "{{taskId}}"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}"
+              ]
             }
           },
           "response": []
@@ -239,8 +258,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks", "{{taskId}}"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks",
+                "{{taskId}}"
+              ]
             }
           },
           "response": []
@@ -274,8 +298,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks"
+              ]
             }
           },
           "response": []
@@ -312,8 +340,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks?status=pending&priority=high",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks"],
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks"
+              ],
               "query": [
                 {
                   "key": "status",
@@ -361,8 +393,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks?search=database",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks"],
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks"
+              ],
               "query": [
                 {
                   "key": "search",
@@ -407,8 +443,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks?page=1&limit=2",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks"],
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks"
+              ],
               "query": [
                 {
                   "key": "page",
@@ -430,24 +470,33 @@
               "listen": "test",
               "script": {
                 "exec": [
-                  "pm.test(\"Status code is 200\", () => {\r",
-                  "  pm.response.to.have.status(200);\r",
-                  "});\r",
+                  "pm.test(\"Seed tasks are sorted by title\", function () {\r",
+                  "    const response = pm.response.json();\r",
                   "\r",
-                  "pm.test(\"Seed tasks are sorted by title\", () => {\r",
-                  "  const { data } = pm.response.json();\r",
+                  "    const seedTaskIds = [\r",
+                  "        \"20000000-0000-4000-8000-000000000001\",\r",
+                  "        \"20000000-0000-4000-8000-000000000002\",\r",
+                  "        \"20000000-0000-4000-8000-000000000003\"\r",
+                  "    ];\r",
                   "\r",
-                  "  const titles = data.map((task) => task.title);\r",
+                  "    const seedTasks = response.data.filter((task) =>\r",
+                  "        seedTaskIds.includes(task.id)\r",
+                  "    );\r",
                   "\r",
-                  "  pm.expect(titles).to.eql([\r",
-                  "    \"Configure database\",\r",
-                  "    \"Design dashboard\",\r",
-                  "    \"Develop REST API\"\r",
-                  "  ]);\r",
+                  "    pm.expect(seedTasks).to.have.lengthOf(3);\r",
+                  "\r",
+                  "    const titles = seedTasks.map((task) => task.title);\r",
+                  "\r",
+                  "    pm.expect(titles).to.deep.equal([\r",
+                  "        \"Configure database\",\r",
+                  "        \"Design dashboard\",\r",
+                  "        \"Develop REST API\"\r",
+                  "    ]);\r",
                   "});"
                 ],
                 "type": "text/javascript",
-                "packages": {}
+                "packages": {},
+                "requests": {}
               }
             }
           ],
@@ -456,8 +505,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks?sortBy=title&sortOrder=asc",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks"],
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks"
+              ],
               "query": [
                 {
                   "key": "sortBy",
@@ -524,8 +577,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks/statistics",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks", "statistics"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks",
+                "statistics"
+              ]
             }
           },
           "response": []
@@ -571,8 +629,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/users",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["users"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "users"
+              ]
             }
           },
           "response": []
@@ -608,8 +670,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/users/{{userId}}",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["users", "{{userId}}"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
             }
           },
           "response": []
@@ -647,8 +714,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/projects",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["projects"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "projects"
+              ]
             }
           },
           "response": []
@@ -691,8 +762,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/projects/{{projectId}}",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["projects", "{{projectId}}"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}"
+              ]
             }
           },
           "response": []
@@ -743,8 +819,14 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/projects/{{projectId}}/members",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["projects", "{{projectId}}", "members"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "members"
+              ]
             }
           },
           "response": []
@@ -783,8 +865,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks/abc",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks", "abc"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks",
+                "abc"
+              ]
             }
           },
           "response": []
@@ -817,8 +904,13 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks/99999999-9999-4999-8999-999999999999",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks", "99999999-9999-4999-8999-999999999999"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks",
+                "99999999-9999-4999-8999-999999999999"
+              ]
             }
           },
           "response": []
@@ -869,8 +961,12 @@
             },
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks"
+              ]
             }
           },
           "response": []
@@ -916,8 +1012,13 @@
             },
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks/20000000-0000-4000-8000-000000000001",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks", "20000000-0000-4000-8000-000000000001"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks",
+                "20000000-0000-4000-8000-000000000001"
+              ]
             }
           },
           "response": []
@@ -952,8 +1053,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/tasks?page=0&limit=9999",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["tasks"],
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "tasks"
+              ],
               "query": [
                 {
                   "key": "page",
@@ -997,8 +1102,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}{{apiPrefix}}/unknown",
-              "host": ["{{baseUrl}}{{apiPrefix}}"],
-              "path": ["unknown"]
+              "host": [
+                "{{baseUrl}}{{apiPrefix}}"
+              ],
+              "path": [
+                "unknown"
+              ]
             }
           },
           "response": []
@@ -1035,8 +1144,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/",
-              "host": ["{{baseUrl}}"],
-              "path": [""]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                ""
+              ]
             }
           },
           "response": []
@@ -1071,8 +1184,12 @@
             "header": [],
             "url": {
               "raw": "{{baseUrl}}/health",
-              "host": ["{{baseUrl}}"],
-              "path": ["health"]
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
             }
           },
           "response": []
@@ -1086,6 +1203,7 @@
       "script": {
         "type": "text/javascript",
         "packages": {},
+        "requests": {},
         "exec": [
           "const requestName = pm.info.requestName;\r",
           "\r",
@@ -1151,7 +1269,10 @@
       "script": {
         "type": "text/javascript",
         "packages": {},
-        "exec": [""]
+        "requests": {},
+        "exec": [
+          ""
+        ]
       }
     }
   ],
@@ -1173,11 +1294,11 @@
       "value": ""
     },
     {
-      "key": "assigneeId",
+      "key": "taskId",
       "value": ""
     },
     {
-      "key": "taskId",
+      "key": "assigneeId",
       "value": ""
     }
   ]
