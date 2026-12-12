@@ -35,6 +35,7 @@ services:
       PORT: 3000
       DATABASE_URL: ${DATABASE_URL_DOCKER}
       CORS_ORIGINS: ${CORS_ORIGINS}
+      PUBLIC_DEMO_MODE: ${PUBLIC_DEMO_MODE:-false}
 
     ports:
       - "127.0.0.1:3000:3000"

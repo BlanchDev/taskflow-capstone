@@ -32,6 +32,7 @@ services:
       PORT: 3000
       DATABASE_URL: ${DATABASE_URL_DOCKER}
       CORS_ORIGINS: ${CORS_ORIGINS}
+      PUBLIC_DEMO_MODE: ${PUBLIC_DEMO_MODE:-false}
 
     depends_on:
       postgres:

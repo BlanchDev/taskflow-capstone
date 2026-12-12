@@ -1,6 +1,7 @@
 import express from "express";
 
 import { corsMiddleware } from "./middlewares/cors.middleware.ts";
+import { demoWriteGuard } from "./middlewares/demo-write-guard.middleware.ts";
 import { errorMiddleware } from "./middlewares/error.middleware.ts";
 import { loggerMiddleware } from "./middlewares/logger.middleware.ts";
 import { projectsRouter } from "./modules/projects/projects.routes.ts";
@@ -15,6 +16,10 @@ app.disable("x-powered-by");
 
 app.use(loggerMiddleware);
 app.use(corsMiddleware);
+
+// Public demo protection
+app.use("/api/v1", demoWriteGuard);
+
 app.use(express.json());
 
 app.get("/", (_req, res) => {
