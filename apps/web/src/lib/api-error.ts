@@ -10,3 +10,23 @@ export class ApiError extends Error {
     this.code = code;
   }
 }
+
+const errorMessages = new Map([
+  ["INVALID_ID", "Kayıt kimliği geçersiz."],
+  ["INVALID_CREATOR", "Görevi oluşturan kişi proje üyesi olmalı."],
+  ["INVALID_ASSIGNEE", "Göreve atanan kişi proje üyesi olmalı."],
+  ["PROJECT_NOT_FOUND", "Proje bulunamadı."],
+  ["TASK_NOT_FOUND", "Görev bulunamadı."],
+  ["USER_NOT_FOUND", "Üye bulunamadı."],
+  ["MEMBER_EXISTS", "Bu kişi zaten projenin üyesi."],
+  ["EMAIL_EXISTS", "Bu e-posta adresi zaten kayıtlı."],
+  [
+    "NOT_FOUND",
+    "Üye ekleme uç noktası çalışan API sürümünde yok. API sunucusunu güncel kodla yeniden başlatın.",
+  ],
+  ["VALIDATION_ERROR", "Formdaki bilgileri kontrol edip tekrar deneyin."],
+]);
+
+export function apiErrorMessage(error: Error, fallback: string) {
+  return error instanceof ApiError ? (errorMessages.get(error.code) ?? fallback) : fallback;
+}

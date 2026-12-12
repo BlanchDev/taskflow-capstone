@@ -1,5 +1,7 @@
+import type { CreateUserInput } from "@taskflow/shared";
 import type { RequestHandler } from "express";
 
+import type { ValidatedHandler } from "../../middlewares/validate.middleware.ts";
 import { usersService } from "./users.service.ts";
 
 export const findAll: RequestHandler = async (_req, res) => {
@@ -18,4 +20,9 @@ export const findById: RequestHandler<{ id: string }> = async (req, res) => {
     success: true,
     data: user,
   });
+};
+
+export const create: ValidatedHandler<{ body: CreateUserInput }> = async (_req, res) => {
+  const user = await usersService.create(res.locals.validated.body);
+  res.status(201).json({ success: true, data: user });
 };

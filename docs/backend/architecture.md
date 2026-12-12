@@ -37,9 +37,9 @@ taskflow-capstone/
 | Workspace         | Sorumluluk                                           |
 | ----------------- | ---------------------------------------------------- |
 | apps/api          | Express REST API                                     |
-| apps/web          | React, Vite, SCSS ve merkezi HTTP istemcisi                |
+| apps/web          | React, Vite, SCSS Modules, sayfalar ve feature API istemcileri |
 | packages/database | Veri tabanı şemaları, ilişkiler ve bağlantı yönetimi |
-| packages/shared   | Ortak API veri sözleşmeleri ve tipler                       |
+| packages/shared   | Ortak API veri sözleşmeleri ve tipler                |
 | docs              | Teknik dokümantasyon ve test çıktıları               |
 
 Dört aktif npm workspace bulunmaktadır. `@taskflow/web`, ortak tipleri `@taskflow/shared` üzerinden kullanır. API entegrasyon testleri de shared paketini geliştirme bağımlılığı olarak kullanır; API'nin production kaynak kodu henüz bu pakete bağlı değildir.
@@ -67,9 +67,9 @@ flowchart TD
 
 HTTP istemcileri doğrudan veri tabanına erişmez. Bütün veri işlemleri REST API üzerinden gerçekleştirilir.
 
-Frontend altyapısında React, Vite, SCSS Modules, CSS custom properties ile tema yönetimi ve `fetch()` tabanlı merkezi HTTP istemcisi bulunmaktadır. Görev listeleme, detay ve istatistik servis metotları tanımlanmıştır. Gerçek veriyle çalışan CRUD ekranları, kalıcı tema tercihi ve canlı dağıtım henüz tamamlanmamıştır.
+Frontend React, Vite ve SCSS Modules kullanır. `app/`, `components/`, `features/`, `hooks/`, `layouts/`, `pages/`, `styles/` ve `types/` klasörleri uygulama sorumluluklarını ayırır. Feature katmanları API istemcilerini, TanStack Query sorgularını, cache anahtarlarını ve mutasyonlarını içerir. Görevler için oluşturma, listeleme, güncelleme ve silme akışları; projeler için oluşturma ve üye atama; ekip üyeleri için kullanıcı oluşturma akışları bulunur. `fetch()` tabanlı ortak HTTP istemcisi hata kodlarını `ApiError` ile taşır. Açık/koyu tema tercihi yerel depolamada saklanır. Canlı dağıtım henüz yapılmamıştır.
 
-Frontend HTTP istemcisindeki `ApiError` sınıfı HTTP durum kodu ve API hata kodunu taşır. TypeScript sözleşmeleri derleme zamanı kontrolü sağlar; HTTP yanıtları için kapsamlı runtime şema doğrulaması henüz uygulanmamıştır.
+Frontend HTTP istemcisindeki `ApiError` sınıfı HTTP durum kodu ve API hata kodunu taşır. `@taskflow/shared` API veri sözleşmelerini frontend ve entegrasyon testleriyle paylaşır. TypeScript sözleşmeleri derleme zamanı kontrolü sağlar; HTTP yanıtları için kapsamlı runtime şema doğrulaması henüz uygulanmamıştır.
 
 ## 4. Backend Katmanları
 
@@ -297,14 +297,14 @@ flowchart TD
     API --> DB
 ```
 
-| Test grubu | Senaryo |
-| --- | ---: |
-| Tasks | 11 |
-| Users | 2 |
-| Projects | 3 |
-| Validation & Errors | 6 |
-| System | 2 |
-| **Toplam** | **24** |
+| Test grubu          | Senaryo |
+| ------------------- | ------: |
+| Tasks               |      11 |
+| Users               |       2 |
+| Projects            |       3 |
+| Validation & Errors |       6 |
+| System              |       2 |
+| **Toplam**          |  **24** |
 
 12 Aralık 2026 tarihinde hem yerel API hem Docker API üzerinde ana test dahil 25/25 test başarılı olmuş; başarısız, atlanan veya iptal edilen test bulunmamıştır. Docker API çalıştırmasının toplam süresi 627,53 ms'dir. TAP raporu ayrı bir çalıştırmada üretilmiştir.
 
@@ -317,7 +317,7 @@ Kullanıcı kimlikleri proje üyelerinden dinamik olarak alınır. CRUD akışı
 
 Testler seed verisine bağımlıdır: sıralama senaryosu üç başlangıç görevini, üyelik senaryosu üç başlangıç üyesini bekler. Bu nedenle yalnızca ayrılmış yerel test/geliştirme veritabanında çalıştırılmalıdır.
 
-- [Postman Collection](postman/TaskFlow-API.postman_collection.json)
+- [Postman Collection](postman/Taskflow-API.postman_collection.json)
 - [Native entegrasyon test raporu](tests/integration-results.tap)
 
 ## 12. Bağımlılık Güvenliği
@@ -351,4 +351,4 @@ CORS, istemci origin yapılandırması için kullanılmaktadır ve bir yetkilend
 
 Migration ve seed işlemleri API başlangıcında otomatik olarak çalıştırılmamaktadır.
 
-Mevcut sistem, yerel geliştirme ve eğitim amaçlı görev yönetimi senaryolarına odaklanmaktadır. Kimlik doğrulama ve yetkilendirme olmadan API herkese açık bir production ortamına sunulmamalıdır. Frontend CRUD ekranları ve canlı dağıtım geliştirme kapsamındadır, henüz tamamlanmamıştır.
+Mevcut sistem, yerel geliştirme ve eğitim amaçlı görev yönetimi senaryolarına odaklanmaktadır. Kimlik doğrulama ve yetkilendirme olmadan API herkese açık bir production ortamına sunulmamalıdır. Frontend görev CRUD akışlarını ve proje, ekip, ayarlar ekranlarını içerir; canlı dağıtım henüz yapılmamıştır.

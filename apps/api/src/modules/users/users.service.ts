@@ -1,9 +1,21 @@
 import { db, users } from "@taskflow/database";
+import type { CreateUserInput } from "@taskflow/shared";
 import { asc, eq } from "drizzle-orm";
 
 import { AppError } from "../../utils/app-error.ts";
 
 export const usersService = {
+  async create(input: CreateUserInput) {
+    const [user] = await db
+      .insert(users)
+      .values(input)
+      .onConflictDoNothing({ target: users.email })
+      .returning({ id: users.id, name: users.name });
+
+    if (!user) throw new AppError("Email is already in use", 409, "EMAIL_EXISTS");
+    return user;
+  },
+
   async findAll() {
     return db
       .select({

@@ -1,0 +1,584 @@
+@use "../../styles/mixins" as mixins;
+
+.srOnly {
+  @include mixins.visually-hidden;
+}
+
+.stack {
+  display: grid;
+  gap: 20px;
+}
+.panel,
+.section,
+.projectCard {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 13px;
+  background: var(--color-surface);
+}
+
+.pageHeading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 14px;
+
+  h1 {
+    font-size: clamp(1.85rem, 3.2vw, 2.7rem);
+    letter-spacing: -0.055em;
+    line-height: 1.12;
+    font-weight: 740;
+  }
+  p {
+    margin-top: 6px;
+    color: var(--color-text-muted);
+    font-size: 0.91rem;
+    max-width: 62ch;
+  }
+}
+
+.actions,
+.dialogActions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.dialogActions {
+  justify-content: end;
+  margin-top: 6px;
+}
+.bodyCopy {
+  color: var(--color-text-secondary);
+  margin-bottom: 20px;
+}
+
+.button,
+.primaryButton,
+.dangerButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 13px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.82rem;
+  font-weight: 670;
+  line-height: 1.25;
+  transition:
+    background-color var(--duration-fast),
+    border-color var(--duration-fast);
+}
+
+.primaryButton {
+  color: var(--color-on-primary);
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+}
+
+.dangerButton {
+  border-color: var(--color-danger);
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.button:hover {
+  background: var(--color-surface-hover);
+}
+
+.primaryButton:hover {
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.dangerButton:hover {
+  background: color-mix(in srgb, var(--color-danger) 20%, var(--color-surface));
+}
+
+.avatar,
+.projectIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-surface-active);
+  color: var(--color-text-secondary);
+  font-weight: 730;
+  font-size: 0.65rem;
+
+  &[data-color="violet"] {
+    background: #e6d8f8;
+    color: #503874;
+  }
+  &[data-color="green"] {
+    background: #d8eacb;
+    color: #325b2d;
+  }
+  &[data-color="amber"] {
+    background: #f4e2be;
+    color: #6e501d;
+  }
+  &[data-color="rose"] {
+    background: #f4dae0;
+    color: #854150;
+  }
+}
+
+.projectIcon {
+  border-radius: 8px;
+  width: 32px;
+  height: 32px;
+}
+.avatarGroup,
+.assignee {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.avatarGroup {
+  flex-wrap: wrap;
+  color: var(--color-text-muted);
+  font-size: 0.76rem;
+}
+
+.status,
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-weight: 620;
+  font-size: 0.72rem;
+}
+
+.status {
+  padding: 3px 7px;
+  border-radius: 999px;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-hover);
+  &[data-status="in_progress"] {
+    color: var(--color-primary-text);
+    background: var(--color-primary-soft);
+  }
+  &[data-status="completed"] {
+    color: var(--color-success);
+    background: var(--color-success-soft);
+  }
+}
+
+.priority {
+  color: var(--color-text-muted);
+  &[data-priority="high"] {
+    color: var(--color-danger);
+  }
+  &[data-priority="medium"] {
+    color: var(--color-warning);
+  }
+}
+
+.overdue {
+  color: var(--color-danger);
+  font-weight: 650;
+}
+
+.projectLink {
+  display: grid;
+  gap: 9px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 8px;
+  &:hover {
+    background: var(--color-surface-hover);
+    border-color: var(--color-border);
+  }
+}
+
+.projectTitle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.85rem;
+
+  strong {
+    margin-right: auto;
+  }
+  > svg {
+    color: var(--color-text-muted);
+    flex: none;
+  }
+}
+
+.progress {
+  display: grid;
+  gap: 5px;
+
+  > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--color-text-muted);
+    font-size: 0.74rem;
+  }
+  strong {
+    color: var(--color-text);
+  }
+
+  progress {
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-surface-active);
+    overflow: hidden;
+    &::-webkit-progress-bar {
+      background: var(--color-surface-active);
+      border-radius: 999px;
+    }
+    &::-webkit-progress-value {
+      background: var(--color-primary);
+      border-radius: 999px;
+    }
+    &::-moz-progress-bar {
+      background: var(--color-primary);
+      border-radius: 999px;
+    }
+  }
+}
+
+.tableFrame {
+  min-width: 0;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+
+  td,
+  th {
+    text-align: left;
+    border-top: 1px solid var(--color-border);
+    padding: 11px 14px;
+  }
+  thead th {
+    background: var(--color-surface-hover);
+    font-size: 0.72rem;
+    font-weight: 660;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+  }
+  tbody th {
+    width: 36%;
+    line-height: 1.3;
+  }
+  tbody tr:hover {
+    background: var(--color-surface-hover);
+  }
+  tbody td {
+    color: var(--color-text-secondary);
+  }
+  small {
+    display: block;
+    color: var(--color-text-muted);
+    font: 0.69rem var(--font-mono);
+    margin-top: 5px;
+  }
+  td:nth-child(5) {
+    min-width: 92px;
+  }
+}
+
+.taskLink {
+  font-weight: 670;
+  overflow-wrap: anywhere;
+  &:hover {
+    color: var(--color-primary-text);
+    text-decoration: underline;
+  }
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+}
+.filterOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.filters select,
+.form :is(input, select, textarea),
+.searchField {
+  min-height: 41px;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 8px;
+  color: var(--color-text);
+  background: var(--color-input);
+  font-size: 0.83rem;
+}
+
+.searchField {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+
+  &:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  input {
+    background: transparent;
+    border: 0;
+    padding: 0;
+    width: 100%;
+    color: var(--color-text);
+    outline: 0;
+  }
+}
+
+.scope {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.8rem;
+}
+.results {
+  padding: 0 14px 10px;
+  color: var(--color-text-muted);
+  font-size: 0.77rem;
+}
+
+.section,
+.projectCard {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 12px;
+  padding: 18px;
+  p {
+    color: var(--color-text-secondary);
+    font-size: 0.87rem;
+  }
+}
+
+.section > *,
+.projectCard > * {
+  min-width: 0;
+  max-width: 100%;
+}
+.section > :is(.progress, dl, ul),
+.projectCard > .projectLink {
+  width: 100%;
+}
+.section h2,
+.panelHeading h2 {
+  font-size: 1.03rem;
+  letter-spacing: -0.02em;
+}
+.projectCard {
+  gap: 10px;
+  padding: 14px;
+}
+.projectCard > p,
+.projectCard > .avatarGroup {
+  padding-inline: 8px;
+}
+.panelHeading {
+  padding: 14px;
+}
+
+.cardGrid,
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.detailsGrid {
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 6px;
+  color: var(--color-primary-text);
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+.back:hover {
+  text-decoration: underline;
+}
+.description {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.properties {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  > div {
+    display: grid;
+    grid-template-columns: 0.7fr 1fr;
+    gap: 8px;
+    align-items: center;
+    padding: 9px 0;
+    border-top: 1px solid var(--color-border);
+  }
+  dt {
+    color: var(--color-text-muted);
+  }
+}
+
+.members,
+.projectMembers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.members li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  small {
+    display: block;
+    color: var(--color-text-muted);
+    font-size: 0.73rem;
+  }
+}
+.projectMembers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.83rem;
+}
+
+.form {
+  display: grid;
+  gap: 12px;
+}
+.form label {
+  min-width: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 0.83rem;
+  font-weight: 650;
+}
+.form :is(input, select, textarea) {
+  width: 100%;
+  min-width: 0;
+  font-weight: 450;
+}
+.form textarea {
+  resize: vertical;
+}
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.viewState {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 36px 14px;
+
+  h2 {
+    font-size: 1.18rem;
+    letter-spacing: -0.02em;
+  }
+  p {
+    font-size: 0.87rem;
+    color: var(--color-text-muted);
+  }
+}
+
+.stateIcon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
+}
+.spinner {
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .cardGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .cardGrid,
+  .detailsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .table,
+  .table tbody {
+    display: block;
+  }
+  .table thead {
+    @include mixins.visually-hidden;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    padding: 10px 13px;
+    gap: 7px 9px;
+    border-top: 1px solid var(--color-border);
+    align-items: center;
+  }
+  .table tbody :is(td, th) {
+    min-width: 0;
+    width: auto;
+    border: 0;
+    padding: 0;
+  }
+  .table tbody th {
+    grid-column: 1 / -1;
+    padding-bottom: 2px;
+  }
+}
+
+@media (max-width: 360px) {
+  .formGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filterOptions > select {
+    max-width: 100%;
+  }
+}

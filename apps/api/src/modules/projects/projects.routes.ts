@@ -1,4 +1,5 @@
 import { Router } from "express";
+import { z } from "zod";
 
 import { validate } from "../../middlewares/validate.middleware.ts";
 import { idParamsSchema } from "../../schemas/common.schema.ts";
@@ -13,6 +14,26 @@ const validateProjectId = validate("params", idParamsSchema, {
 
 projectsRouter.get("/", projectsController.findAll);
 
+projectsRouter.post(
+  "/",
+  validate(
+    "body",
+    z.strictObject({
+      name: z.string().trim().min(1).max(150),
+      description: z.string().trim().max(5000).nullish(),
+      ownerId: z.uuid(),
+    }),
+  ),
+  projectsController.create,
+);
+
 projectsRouter.get("/:id/members", validateProjectId, projectsController.findMembers);
+
+projectsRouter.post(
+  "/:id/members",
+  validateProjectId,
+  validate("body", z.strictObject({ userId: z.uuid(), role: z.enum(["admin", "member"]) })),
+  projectsController.addMember,
+);
 
 projectsRouter.get("/:id", validateProjectId, projectsController.findById);

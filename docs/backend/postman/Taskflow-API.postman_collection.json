@@ -1,1294 +1,1184 @@
 {
-	"info": {
-		"_postman_id": "76905ef7-19af-4741-a7e7-adf5cf5feda3",
-		"name": "TaskFlow API",
-		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-		"_exporter_id": "34710476"
-	},
-	"item": [
-		{
-			"name": "Tasks",
-			"item": [
-				{
-					"name": "Create Task",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"type": "text/javascript",
-								"exec": [
-									"const body = pm.response.json();",
-									"",
-									"if (pm.response.code === 201 && body.data?.id) {",
-									"  pm.collectionVariables.set(\"taskId\", body.data.id);",
-									"}",
-									"",
-									"pm.test(\"Status code is 201\", () => {",
-									"  pm.response.to.have.status(201);",
-									"});",
-									"",
-									"pm.test(\"Task created successfully\", () => {",
-									"  pm.expect(body.success).to.eql(true);",
-									"  pm.expect(body.data.title).to.eql(\"Postman Test Task\");",
-									"  pm.expect(body.data.status).to.eql(\"pending\");",
-									"  pm.expect(body.data.priority).to.eql(\"high\");",
-									"});",
-									"",
-									"pm.test(\"Save created task ID\", () => {",
-									"  pm.expect(body.data.id).to.be.a(\"string\").and.not.be.empty;",
-									"  pm.expect(pm.collectionVariables.get(\"taskId\")).to.eql(body.data.id);",
-									"});"
-								]
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [
-							{
-								"key": "Content-Type",
-								"value": "application/json",
-								"type": "text"
-							}
-						],
-						"body": {
-							"mode": "raw",
-							"raw": "{\n  \"title\": \"Postman Test Task\",\n  \"description\": \"Automated CRUD workflow test\",\n  \"projectId\": \"{{projectId}}\",\n  \"createdById\": \"{{userId}}\",\n  \"assigneeId\": \"{{assigneeId}}\",\n  \"priority\": \"high\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get Task by Id",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Correct task returned\", () => {\r",
-									"  const body = pm.response.json();\r",
-									"\r",
-									"  pm.expect(body.success).to.eql(true);\r",
-									"\r",
-									"  pm.expect(body.data.id).to.eql(\r",
-									"    pm.collectionVariables.get(\"taskId\")\r",
-									"  );\r",
-									"\r",
-									"  pm.expect(body.data.title).to.eql(\"Postman Test Task\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						},
-						{
-							"listen": "prerequest",
-							"script": {
-								"exec": [
-									"console.log(\"[READ] Collection taskId:\",\r",
-									"  pm.collectionVariables.get(\"taskId\")\r",
-									");\r",
-									"\r",
-									"console.log(\"[READ] Resolved taskId:\",\r",
-									"  pm.variables.get(\"taskId\")\r",
-									");"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks",
-								"{{taskId}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Update Task",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Task updated successfully\", () => {\r",
-									"  const body = pm.response.json();\r",
-									"\r",
-									"  pm.expect(body.success).to.eql(true);\r",
-									"\r",
-									"  pm.expect(body.data.id).to.eql(\r",
-									"    pm.collectionVariables.get(\"taskId\")\r",
-									"  );\r",
-									"\r",
-									"  pm.expect(body.data.title).to.eql(\"Updated Postman Test Task\");\r",
-									"  pm.expect(body.data.status).to.eql(\"completed\");\r",
-									"  pm.expect(body.data.priority).to.eql(\"low\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n  \"title\": \"Updated Postman Test Task\",\r\n  \"status\": \"completed\",\r\n  \"priority\": \"low\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks",
-								"{{taskId}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Delete Task",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 204\", () => {\r",
-									"  pm.response.to.have.status(204);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Response body is empty\", () => {\r",
-									"  pm.expect(pm.response.text()).to.eql(\"\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "DELETE",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks",
-								"{{taskId}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Verify Deletion",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 404\", () => {\r",
-									"  pm.response.to.have.status(404);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Task no longer exists\", () => {\r",
-									"  const body = pm.response.json();\r",
-									"\r",
-									"  pm.expect(body.success).to.eql(false);\r",
-									"  pm.expect(body.error.code).to.eql(\"TASK_NOT_FOUND\");\r",
-									"});\r",
-									"\r",
-									"if (\r",
-									"  pm.response.code === 404 &&\r",
-									"  pm.response.json().error?.code === \"TASK_NOT_FOUND\"\r",
-									") {\r",
-									"  pm.collectionVariables.set(\"taskId\", \"\");\r",
-									"}"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks",
-								"{{taskId}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "List Tasks",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Task list returned successfully\", () => {\r",
-									"  const body = pm.response.json();\r",
-									"\r",
-									"  pm.expect(body.success).to.eql(true);\r",
-									"  pm.expect(body.data).to.be.an(\"array\");\r",
-									"  pm.expect(body.meta.total).to.be.a(\"number\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Filter Tasks",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Filters applied correctly\", () => {\r",
-									"  const { data } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(data).to.be.an(\"array\").that.is.not.empty;\r",
-									"\r",
-									"  for (const task of data) {\r",
-									"    pm.expect(task.status).to.eql(\"pending\");\r",
-									"    pm.expect(task.priority).to.eql(\"high\");\r",
-									"  }\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks?status=pending&priority=high",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks"
-							],
-							"query": [
-								{
-									"key": "status",
-									"value": "pending"
-								},
-								{
-									"key": "priority",
-									"value": "high"
-								}
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Search Tasks",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Search results are relevant\", () => {\r",
-									"  const { data } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(data).to.be.an(\"array\").that.is.not.empty;\r",
-									"\r",
-									"  for (const task of data) {\r",
-									"    const text = `${task.title} ${task.description ?? \"\"}`;\r",
-									"\r",
-									"    pm.expect(text.toLowerCase()).to.include(\"database\");\r",
-									"  }\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks?search=database",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks"
-							],
-							"query": [
-								{
-									"key": "search",
-									"value": "database"
-								}
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Paginated Tasks",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Pagination works correctly\", () => {\r",
-									"  const { data, meta } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(data.length).to.eql(2);\r",
-									"  pm.expect(meta.page).to.eql(1);\r",
-									"  pm.expect(meta.limit).to.eql(2);\r",
-									"  pm.expect(meta.totalPages).to.eql(\r",
-									"    Math.ceil(meta.total / meta.limit)\r",
-									"  );\r",
-									"  pm.expect(meta.hasNextPage).to.eql(true);\r",
-									"  pm.expect(meta.hasPreviousPage).to.eql(false);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks?page=1&limit=2",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks"
-							],
-							"query": [
-								{
-									"key": "page",
-									"value": "1"
-								},
-								{
-									"key": "limit",
-									"value": "2"
-								}
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Sort Tasks",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Seed tasks are sorted by title\", () => {\r",
-									"  const { data } = pm.response.json();\r",
-									"\r",
-									"  const titles = data.map((task) => task.title);\r",
-									"\r",
-									"  pm.expect(titles).to.eql([\r",
-									"    \"Configure database\",\r",
-									"    \"Design dashboard\",\r",
-									"    \"Develop REST API\"\r",
-									"  ]);\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks?sortBy=title&sortOrder=asc",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks"
-							],
-							"query": [
-								{
-									"key": "sortBy",
-									"value": "title"
-								},
-								{
-									"key": "sortOrder",
-									"value": "asc"
-								}
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Task Statistics",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Status distribution is consistent\", () => {\r",
-									"  const { data } = pm.response.json();\r",
-									"\r",
-									"  const total = Object.values(data.byStatus)\r",
-									"    .reduce((sum, value) => sum + value, 0);\r",
-									"\r",
-									"  pm.expect(total).to.eql(data.total);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Priority distribution is consistent\", () => {\r",
-									"  const { data } = pm.response.json();\r",
-									"\r",
-									"  const total = Object.values(data.byPriority)\r",
-									"    .reduce((sum, value) => sum + value, 0);\r",
-									"\r",
-									"  pm.expect(total).to.eql(data.total);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Completion rate is calculated correctly\", () => {\r",
-									"  const { data } = pm.response.json();\r",
-									"\r",
-									"  const expected = data.total === 0\r",
-									"    ? 0\r",
-									"    : (data.byStatus.completed / data.total) * 100;\r",
-									"\r",
-									"  pm.expect(data.completionRate).to.be.closeTo(\r",
-									"    expected,\r",
-									"    0.005\r",
-									"  );\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks/statistics",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks",
-								"statistics"
-							]
-						}
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "Users",
-			"item": [
-				{
-					"name": "List Users",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Users returned successfully\", () => {\r",
-									"  const { success, data } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(success).to.eql(true);\r",
-									"  pm.expect(data).to.be.an(\"array\").that.is.not.empty;\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Email addresses are not exposed\", () => {\r",
-									"  const { data } = pm.response.json();\r",
-									"\r",
-									"  for (const user of data) {\r",
-									"    pm.expect(user).to.not.have.property(\"email\");\r",
-									"  }\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/users",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"users"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get User by ID",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Correct user returned\", () => {\r",
-									"  const { success, data } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(success).to.eql(true);\r",
-									"  pm.expect(data.id).to.eql(\r",
-									"    pm.collectionVariables.get(\"userId\")\r",
-									"  );\r",
-									"  pm.expect(data.name).to.eql(\"Emir\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/users/{{userId}}",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"users",
-								"{{userId}}"
-							]
-						}
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "Projects",
-			"item": [
-				{
-					"name": "List Projects",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Projects returned successfully\", () => {\r",
-									"  const { success, data } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(success).to.eql(true);\r",
-									"  pm.expect(data).to.be.an(\"array\").that.is.not.empty;\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/projects",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"projects"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Get Project by ID",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Correct project returned\", () => {\r",
-									"  const { success, data } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(success).to.eql(true);\r",
-									"  pm.expect(data.id).to.eql(\r",
-									"    pm.collectionVariables.get(\"projectId\")\r",
-									"  );\r",
-									"  pm.expect(data.name).to.eql(\"TaskFlow Demo\");\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Project owner relationship is correct\", () => {\r",
-									"  const { data } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(data.owner.id).to.eql(data.ownerId);\r",
-									"  pm.expect(data.owner.name).to.eql(\"Emir\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/projects/{{projectId}}",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"projects",
-								"{{projectId}}"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "List Project Members",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {\r",
-									"  pm.response.to.have.status(200);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Project members returned successfully\", () => {\r",
-									"  const { success, data } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(success).to.eql(true);\r",
-									"  pm.expect(data).to.be.an(\"array\");\r",
-									"  pm.expect(data.length).to.eql(3);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Project member roles are correct\", () => {\r",
-									"  const { data } = pm.response.json();\r",
-									"\r",
-									"  const roles = Object.fromEntries(\r",
-									"    data.map((member) => [\r",
-									"      member.user.name,\r",
-									"      member.role\r",
-									"    ])\r",
-									"  );\r",
-									"\r",
-									"  pm.expect(roles).to.deep.eql({\r",
-									"    Emir: \"owner\",\r",
-									"    Ahmet: \"member\",\r",
-									"    \"Büşra\": \"admin\"\r",
-									"  });\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/projects/{{projectId}}/members",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"projects",
-								"{{projectId}}",
-								"members"
-							]
-						}
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "Validation & Errors",
-			"item": [
-				{
-					"name": "Invalid UUID",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 400\", () => {\r",
-									"  pm.response.to.have.status(400);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Invalid UUID is rejected\", () => {\r",
-									"  const { success, error } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(success).to.eql(false);\r",
-									"  pm.expect(error.code).to.eql(\"INVALID_ID\");\r",
-									"  pm.expect(error.message).to.eql(\"Invalid task ID\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks/abc",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks",
-								"abc"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Task Not Found",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 404\", () => {\r",
-									"  pm.response.to.have.status(404);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Missing task is handled correctly\", () => {\r",
-									"  const { success, error } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(success).to.eql(false);\r",
-									"  pm.expect(error.code).to.eql(\"TASK_NOT_FOUND\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks/99999999-9999-4999-8999-999999999999",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks",
-								"99999999-9999-4999-8999-999999999999"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Invalid Body",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 400\", () => {\r",
-									"  pm.response.to.have.status(400);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Invalid body is rejected\", () => {\r",
-									"  const { success, error } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(success).to.eql(false);\r",
-									"  pm.expect(error.code).to.eql(\"VALIDATION_ERROR\");\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Validation details are provided\", () => {\r",
-									"  const { error } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(error.message).to.include(\"title\");\r",
-									"  pm.expect(error.message).to.include(\"priority\");\r",
-									"  pm.expect(error.message).to.include(\"projectId\");\r",
-									"  pm.expect(error.message).to.include(\"createdById\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "POST",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{\r\n  \"title\": \"\",\r\n  \"priority\": \"urgent\"\r\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Empty Update",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 400\", () => {\r",
-									"  pm.response.to.have.status(400);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Empty updates are rejected\", () => {\r",
-									"  const { success, error } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(success).to.eql(false);\r",
-									"  pm.expect(error.code).to.eql(\"VALIDATION_ERROR\");\r",
-									"\r",
-									"  pm.expect(error.message).to.include(\r",
-									"    \"At least one field must be provided\"\r",
-									"  );\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "PATCH",
-						"header": [],
-						"body": {
-							"mode": "raw",
-							"raw": "{}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
-						},
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks/20000000-0000-4000-8000-000000000001",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks",
-								"20000000-0000-4000-8000-000000000001"
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Invalid Pagination",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 400\", () => {\r",
-									"  pm.response.to.have.status(400);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Invalid pagination is rejected\", () => {\r",
-									"  const { success, error } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(success).to.eql(false);\r",
-									"  pm.expect(error.code).to.eql(\"VALIDATION_ERROR\");\r",
-									"  pm.expect(error.message).to.include(\"page\");\r",
-									"  pm.expect(error.message).to.include(\"limit\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/tasks?page=0&limit=9999",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"tasks"
-							],
-							"query": [
-								{
-									"key": "page",
-									"value": "0"
-								},
-								{
-									"key": "limit",
-									"value": "9999"
-								}
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Unknown Endpoint",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"exec": [
-									"pm.test(\"Status code is 404\", () => {\r",
-									"  pm.response.to.have.status(404);\r",
-									"});\r",
-									"\r",
-									"pm.test(\"Unknown endpoint is handled correctly\", () => {\r",
-									"  const { success, error } = pm.response.json();\r",
-									"\r",
-									"  pm.expect(success).to.eql(false);\r",
-									"  pm.expect(error.code).to.eql(\"NOT_FOUND\");\r",
-									"  pm.expect(error.message).to.eql(\"Endpoint not found\");\r",
-									"});"
-								],
-								"type": "text/javascript",
-								"packages": {}
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}{{apiPrefix}}/unknown",
-							"host": [
-								"{{baseUrl}}{{apiPrefix}}"
-							],
-							"path": [
-								"unknown"
-							]
-						}
-					},
-					"response": []
-				}
-			]
-		},
-		{
-			"name": "System",
-			"item": [
-				{
-					"name": "API Information",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"type": "text/javascript",
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {",
-									"  pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"API information is correct\", () => {",
-									"  const body = pm.response.json();",
-									"  pm.expect(body.name).to.eql(\"TaskFlow API\");",
-									"  pm.expect(body.version).to.eql(\"0.1.0\");",
-									"  pm.expect(body.status).to.eql(\"running\");",
-									"});"
-								]
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}/",
-							"host": [
-								"{{baseUrl}}"
-							],
-							"path": [
-								""
-							]
-						}
-					},
-					"response": []
-				},
-				{
-					"name": "Health Check",
-					"event": [
-						{
-							"listen": "test",
-							"script": {
-								"type": "text/javascript",
-								"exec": [
-									"pm.test(\"Status code is 200\", () => {",
-									"  pm.response.to.have.status(200);",
-									"});",
-									"",
-									"pm.test(\"API is healthy\", () => {",
-									"  const body = pm.response.json();",
-									"  pm.expect(body.status).to.eql(\"healthy\");",
-									"});",
-									"",
-									"pm.test(\"Database connection is healthy\", () => {",
-									"  const body = pm.response.json();",
-									"  pm.expect(body.services.database).to.eql(\"up\");",
-									"});"
-								]
-							}
-						}
-					],
-					"request": {
-						"method": "GET",
-						"header": [],
-						"url": {
-							"raw": "{{baseUrl}}/health",
-							"host": [
-								"{{baseUrl}}"
-							],
-							"path": [
-								"health"
-							]
-						}
-					},
-					"response": []
-				}
-			]
-		}
-	],
-	"event": [
-		{
-			"listen": "prerequest",
-			"script": {
-				"type": "text/javascript",
-				"packages": {},
-				"exec": [
-					"const requestName = pm.info.requestName;\r",
-					"\r",
-					"const requiresUsers = [\r",
-					"  \"Create Task\",\r",
-					"  \"Get User by ID\"\r",
-					"].includes(requestName);\r",
-					"\r",
-					"if (requestName === \"Create Task\") {\r",
-					"  pm.collectionVariables.set(\"taskId\", \"\");\r",
-					"}\r",
-					"\r",
-					"if (requiresUsers) {\r",
-					"  pm.collectionVariables.set(\"userId\", \"\");\r",
-					"  pm.collectionVariables.set(\"assigneeId\", \"\");\r",
-					"\r",
-					"  const url = pm.variables.replaceIn(\r",
-					"    \"{{baseUrl}}{{apiPrefix}}/projects/{{projectId}}/members\"\r",
-					"  );\r",
-					"\r",
-					"  pm.sendRequest(url, (error, response) => {\r",
-					"    if (error) {\r",
-					"      throw new Error(`Test initialization failed: ${error.message}`);\r",
-					"    }\r",
-					"\r",
-					"    if (response.code !== 200) {\r",
-					"      throw new Error(\r",
-					"        `Could not load project members: HTTP ${response.code}`\r",
-					"      );\r",
-					"    }\r",
-					"\r",
-					"    const result = response.json();\r",
-					"\r",
-					"    if (!result.success || !Array.isArray(result.data)) {\r",
-					"      throw new Error(\"Invalid project members response\");\r",
-					"    }\r",
-					"\r",
-					"    const owner = result.data.find(\r",
-					"      (member) => member.role === \"owner\"\r",
-					"    );\r",
-					"\r",
-					"    const member = result.data.find(\r",
-					"      (member) => member.role === \"member\"\r",
-					"    );\r",
-					"\r",
-					"    if (!owner?.user?.id || !member?.user?.id) {\r",
-					"      throw new Error(\"Required seed members could not be found\");\r",
-					"    }\r",
-					"\r",
-					"    pm.collectionVariables.set(\"userId\", owner.user.id);\r",
-					"    pm.collectionVariables.set(\"assigneeId\", member.user.id);\r",
-					"\r",
-					"    console.log(\"[INIT] Project members resolved\");\r",
-					"    console.log(\"[INIT] userId:\", owner.user.id);\r",
-					"    console.log(\"[INIT] assigneeId:\", member.user.id);\r",
-					"  });\r",
-					"}"
-				]
-			}
-		},
-		{
-			"listen": "test",
-			"script": {
-				"type": "text/javascript",
-				"packages": {},
-				"exec": [
-					""
-				]
-			}
-		}
-	],
-	"variable": [
-		{
-			"key": "baseUrl",
-			"value": "http://127.0.0.1:3000"
-		},
-		{
-			"key": "apiPrefix",
-			"value": "/api/v1"
-		},
-		{
-			"key": "projectId",
-			"value": "10000000-0000-4000-8000-000000000001"
-		},
-		{
-			"key": "userId",
-			"value": ""
-		},
-		{
-			"key": "assigneeId",
-			"value": ""
-		},
-		{
-			"key": "taskId",
-			"value": ""
-		}
-	]
+  "info": {
+    "_postman_id": "76905ef7-19af-4741-a7e7-adf5cf5feda3",
+    "name": "TaskFlow API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "34710476"
+  },
+  "item": [
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const body = pm.response.json();",
+                  "",
+                  "if (pm.response.code === 201 && body.data?.id) {",
+                  "  pm.collectionVariables.set(\"taskId\", body.data.id);",
+                  "}",
+                  "",
+                  "pm.test(\"Status code is 201\", () => {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Task created successfully\", () => {",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "  pm.expect(body.data.title).to.eql(\"Postman Test Task\");",
+                  "  pm.expect(body.data.status).to.eql(\"pending\");",
+                  "  pm.expect(body.data.priority).to.eql(\"high\");",
+                  "});",
+                  "",
+                  "pm.test(\"Save created task ID\", () => {",
+                  "  pm.expect(body.data.id).to.be.a(\"string\").and.not.be.empty;",
+                  "  pm.expect(pm.collectionVariables.get(\"taskId\")).to.eql(body.data.id);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Postman Test Task\",\n  \"description\": \"Automated CRUD workflow test\",\n  \"projectId\": \"{{projectId}}\",\n  \"createdById\": \"{{userId}}\",\n  \"assigneeId\": \"{{assigneeId}}\",\n  \"priority\": \"high\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task by Id",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Correct task returned\", () => {\r",
+                  "  const body = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(body.success).to.eql(true);\r",
+                  "\r",
+                  "  pm.expect(body.data.id).to.eql(\r",
+                  "    pm.collectionVariables.get(\"taskId\")\r",
+                  "  );\r",
+                  "\r",
+                  "  pm.expect(body.data.title).to.eql(\"Postman Test Task\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "console.log(\"[READ] Collection taskId:\",\r",
+                  "  pm.collectionVariables.get(\"taskId\")\r",
+                  ");\r",
+                  "\r",
+                  "console.log(\"[READ] Resolved taskId:\",\r",
+                  "  pm.variables.get(\"taskId\")\r",
+                  ");"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks", "{{taskId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Task updated successfully\", () => {\r",
+                  "  const body = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(body.success).to.eql(true);\r",
+                  "\r",
+                  "  pm.expect(body.data.id).to.eql(\r",
+                  "    pm.collectionVariables.get(\"taskId\")\r",
+                  "  );\r",
+                  "\r",
+                  "  pm.expect(body.data.title).to.eql(\"Updated Postman Test Task\");\r",
+                  "  pm.expect(body.data.status).to.eql(\"completed\");\r",
+                  "  pm.expect(body.data.priority).to.eql(\"low\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"Updated Postman Test Task\",\r\n  \"status\": \"completed\",\r\n  \"priority\": \"low\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks", "{{taskId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 204\", () => {\r",
+                  "  pm.response.to.have.status(204);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response body is empty\", () => {\r",
+                  "  pm.expect(pm.response.text()).to.eql(\"\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks", "{{taskId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Verify Deletion",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => {\r",
+                  "  pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Task no longer exists\", () => {\r",
+                  "  const body = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(body.success).to.eql(false);\r",
+                  "  pm.expect(body.error.code).to.eql(\"TASK_NOT_FOUND\");\r",
+                  "});\r",
+                  "\r",
+                  "if (\r",
+                  "  pm.response.code === 404 &&\r",
+                  "  pm.response.json().error?.code === \"TASK_NOT_FOUND\"\r",
+                  ") {\r",
+                  "  pm.collectionVariables.set(\"taskId\", \"\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks/{{taskId}}",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks", "{{taskId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Tasks",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Task list returned successfully\", () => {\r",
+                  "  const body = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(body.success).to.eql(true);\r",
+                  "  pm.expect(body.data).to.be.an(\"array\");\r",
+                  "  pm.expect(body.meta.total).to.be.a(\"number\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Filter Tasks",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Filters applied correctly\", () => {\r",
+                  "  const { data } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(data).to.be.an(\"array\").that.is.not.empty;\r",
+                  "\r",
+                  "  for (const task of data) {\r",
+                  "    pm.expect(task.status).to.eql(\"pending\");\r",
+                  "    pm.expect(task.priority).to.eql(\"high\");\r",
+                  "  }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks?status=pending&priority=high",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks"],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "pending"
+                },
+                {
+                  "key": "priority",
+                  "value": "high"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Search Tasks",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Search results are relevant\", () => {\r",
+                  "  const { data } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(data).to.be.an(\"array\").that.is.not.empty;\r",
+                  "\r",
+                  "  for (const task of data) {\r",
+                  "    const text = `${task.title} ${task.description ?? \"\"}`;\r",
+                  "\r",
+                  "    pm.expect(text.toLowerCase()).to.include(\"database\");\r",
+                  "  }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks?search=database",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "database"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Paginated Tasks",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Pagination works correctly\", () => {\r",
+                  "  const { data, meta } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(data.length).to.eql(2);\r",
+                  "  pm.expect(meta.page).to.eql(1);\r",
+                  "  pm.expect(meta.limit).to.eql(2);\r",
+                  "  pm.expect(meta.totalPages).to.eql(\r",
+                  "    Math.ceil(meta.total / meta.limit)\r",
+                  "  );\r",
+                  "  pm.expect(meta.hasNextPage).to.eql(true);\r",
+                  "  pm.expect(meta.hasPreviousPage).to.eql(false);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks?page=1&limit=2",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "limit",
+                  "value": "2"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Sort Tasks",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Seed tasks are sorted by title\", () => {\r",
+                  "  const { data } = pm.response.json();\r",
+                  "\r",
+                  "  const titles = data.map((task) => task.title);\r",
+                  "\r",
+                  "  pm.expect(titles).to.eql([\r",
+                  "    \"Configure database\",\r",
+                  "    \"Design dashboard\",\r",
+                  "    \"Develop REST API\"\r",
+                  "  ]);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks?sortBy=title&sortOrder=asc",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks"],
+              "query": [
+                {
+                  "key": "sortBy",
+                  "value": "title"
+                },
+                {
+                  "key": "sortOrder",
+                  "value": "asc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Task Statistics",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Status distribution is consistent\", () => {\r",
+                  "  const { data } = pm.response.json();\r",
+                  "\r",
+                  "  const total = Object.values(data.byStatus)\r",
+                  "    .reduce((sum, value) => sum + value, 0);\r",
+                  "\r",
+                  "  pm.expect(total).to.eql(data.total);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Priority distribution is consistent\", () => {\r",
+                  "  const { data } = pm.response.json();\r",
+                  "\r",
+                  "  const total = Object.values(data.byPriority)\r",
+                  "    .reduce((sum, value) => sum + value, 0);\r",
+                  "\r",
+                  "  pm.expect(total).to.eql(data.total);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Completion rate is calculated correctly\", () => {\r",
+                  "  const { data } = pm.response.json();\r",
+                  "\r",
+                  "  const expected = data.total === 0\r",
+                  "    ? 0\r",
+                  "    : (data.byStatus.completed / data.total) * 100;\r",
+                  "\r",
+                  "  pm.expect(data.completionRate).to.be.closeTo(\r",
+                  "    expected,\r",
+                  "    0.005\r",
+                  "  );\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks/statistics",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks", "statistics"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "List Users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Users returned successfully\", () => {\r",
+                  "  const { success, data } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(success).to.eql(true);\r",
+                  "  pm.expect(data).to.be.an(\"array\").that.is.not.empty;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Email addresses are not exposed\", () => {\r",
+                  "  const { data } = pm.response.json();\r",
+                  "\r",
+                  "  for (const user of data) {\r",
+                  "    pm.expect(user).to.not.have.property(\"email\");\r",
+                  "  }\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/users",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["users"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get User by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Correct user returned\", () => {\r",
+                  "  const { success, data } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(success).to.eql(true);\r",
+                  "  pm.expect(data.id).to.eql(\r",
+                  "    pm.collectionVariables.get(\"userId\")\r",
+                  "  );\r",
+                  "  pm.expect(data.name).to.eql(\"Emir\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/users/{{userId}}",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["users", "{{userId}}"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "List Projects",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Projects returned successfully\", () => {\r",
+                  "  const { success, data } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(success).to.eql(true);\r",
+                  "  pm.expect(data).to.be.an(\"array\").that.is.not.empty;\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/projects",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["projects"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Project by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Correct project returned\", () => {\r",
+                  "  const { success, data } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(success).to.eql(true);\r",
+                  "  pm.expect(data.id).to.eql(\r",
+                  "    pm.collectionVariables.get(\"projectId\")\r",
+                  "  );\r",
+                  "  pm.expect(data.name).to.eql(\"TaskFlow Demo\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Project owner relationship is correct\", () => {\r",
+                  "  const { data } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(data.owner.id).to.eql(data.ownerId);\r",
+                  "  pm.expect(data.owner.name).to.eql(\"Emir\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/projects/{{projectId}}",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["projects", "{{projectId}}"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "List Project Members",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "  pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Project members returned successfully\", () => {\r",
+                  "  const { success, data } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(success).to.eql(true);\r",
+                  "  pm.expect(data).to.be.an(\"array\");\r",
+                  "  pm.expect(data.length).to.eql(3);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Project member roles are correct\", () => {\r",
+                  "  const { data } = pm.response.json();\r",
+                  "\r",
+                  "  const roles = Object.fromEntries(\r",
+                  "    data.map((member) => [\r",
+                  "      member.user.name,\r",
+                  "      member.role\r",
+                  "    ])\r",
+                  "  );\r",
+                  "\r",
+                  "  pm.expect(roles).to.deep.eql({\r",
+                  "    Emir: \"owner\",\r",
+                  "    Ahmet: \"member\",\r",
+                  "    \"Büşra\": \"admin\"\r",
+                  "  });\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/projects/{{projectId}}/members",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["projects", "{{projectId}}", "members"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Validation & Errors",
+      "item": [
+        {
+          "name": "Invalid UUID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => {\r",
+                  "  pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Invalid UUID is rejected\", () => {\r",
+                  "  const { success, error } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(success).to.eql(false);\r",
+                  "  pm.expect(error.code).to.eql(\"INVALID_ID\");\r",
+                  "  pm.expect(error.message).to.eql(\"Invalid task ID\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks/abc",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks", "abc"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Task Not Found",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => {\r",
+                  "  pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Missing task is handled correctly\", () => {\r",
+                  "  const { success, error } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(success).to.eql(false);\r",
+                  "  pm.expect(error.code).to.eql(\"TASK_NOT_FOUND\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks/99999999-9999-4999-8999-999999999999",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks", "99999999-9999-4999-8999-999999999999"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Body",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => {\r",
+                  "  pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Invalid body is rejected\", () => {\r",
+                  "  const { success, error } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(success).to.eql(false);\r",
+                  "  pm.expect(error.code).to.eql(\"VALIDATION_ERROR\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Validation details are provided\", () => {\r",
+                  "  const { error } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(error.message).to.include(\"title\");\r",
+                  "  pm.expect(error.message).to.include(\"priority\");\r",
+                  "  pm.expect(error.message).to.include(\"projectId\");\r",
+                  "  pm.expect(error.message).to.include(\"createdById\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"\",\r\n  \"priority\": \"urgent\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Empty Update",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => {\r",
+                  "  pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Empty updates are rejected\", () => {\r",
+                  "  const { success, error } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(success).to.eql(false);\r",
+                  "  pm.expect(error.code).to.eql(\"VALIDATION_ERROR\");\r",
+                  "\r",
+                  "  pm.expect(error.message).to.include(\r",
+                  "    \"At least one field must be provided\"\r",
+                  "  );\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks/20000000-0000-4000-8000-000000000001",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks", "20000000-0000-4000-8000-000000000001"]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Invalid Pagination",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 400\", () => {\r",
+                  "  pm.response.to.have.status(400);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Invalid pagination is rejected\", () => {\r",
+                  "  const { success, error } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(success).to.eql(false);\r",
+                  "  pm.expect(error.code).to.eql(\"VALIDATION_ERROR\");\r",
+                  "  pm.expect(error.message).to.include(\"page\");\r",
+                  "  pm.expect(error.message).to.include(\"limit\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/tasks?page=0&limit=9999",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["tasks"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "0"
+                },
+                {
+                  "key": "limit",
+                  "value": "9999"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Unknown Endpoint",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 404\", () => {\r",
+                  "  pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Unknown endpoint is handled correctly\", () => {\r",
+                  "  const { success, error } = pm.response.json();\r",
+                  "\r",
+                  "  pm.expect(success).to.eql(false);\r",
+                  "  pm.expect(error.code).to.eql(\"NOT_FOUND\");\r",
+                  "  pm.expect(error.message).to.eql(\"Endpoint not found\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}{{apiPrefix}}/unknown",
+              "host": ["{{baseUrl}}{{apiPrefix}}"],
+              "path": ["unknown"]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "API Information",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"API information is correct\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.name).to.eql(\"TaskFlow API\");",
+                  "  pm.expect(body.version).to.eql(\"0.1.0\");",
+                  "  pm.expect(body.status).to.eql(\"running\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": ["{{baseUrl}}"],
+              "path": [""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Health Check",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", () => {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"API is healthy\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.status).to.eql(\"healthy\");",
+                  "});",
+                  "",
+                  "pm.test(\"Database connection is healthy\", () => {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.services.database).to.eql(\"up\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [
+          "const requestName = pm.info.requestName;\r",
+          "\r",
+          "const requiresUsers = [\r",
+          "  \"Create Task\",\r",
+          "  \"Get User by ID\"\r",
+          "].includes(requestName);\r",
+          "\r",
+          "if (requestName === \"Create Task\") {\r",
+          "  pm.collectionVariables.set(\"taskId\", \"\");\r",
+          "}\r",
+          "\r",
+          "if (requiresUsers) {\r",
+          "  pm.collectionVariables.set(\"userId\", \"\");\r",
+          "  pm.collectionVariables.set(\"assigneeId\", \"\");\r",
+          "\r",
+          "  const url = pm.variables.replaceIn(\r",
+          "    \"{{baseUrl}}{{apiPrefix}}/projects/{{projectId}}/members\"\r",
+          "  );\r",
+          "\r",
+          "  pm.sendRequest(url, (error, response) => {\r",
+          "    if (error) {\r",
+          "      throw new Error(`Test initialization failed: ${error.message}`);\r",
+          "    }\r",
+          "\r",
+          "    if (response.code !== 200) {\r",
+          "      throw new Error(\r",
+          "        `Could not load project members: HTTP ${response.code}`\r",
+          "      );\r",
+          "    }\r",
+          "\r",
+          "    const result = response.json();\r",
+          "\r",
+          "    if (!result.success || !Array.isArray(result.data)) {\r",
+          "      throw new Error(\"Invalid project members response\");\r",
+          "    }\r",
+          "\r",
+          "    const owner = result.data.find(\r",
+          "      (member) => member.role === \"owner\"\r",
+          "    );\r",
+          "\r",
+          "    const member = result.data.find(\r",
+          "      (member) => member.role === \"member\"\r",
+          "    );\r",
+          "\r",
+          "    if (!owner?.user?.id || !member?.user?.id) {\r",
+          "      throw new Error(\"Required seed members could not be found\");\r",
+          "    }\r",
+          "\r",
+          "    pm.collectionVariables.set(\"userId\", owner.user.id);\r",
+          "    pm.collectionVariables.set(\"assigneeId\", member.user.id);\r",
+          "\r",
+          "    console.log(\"[INIT] Project members resolved\");\r",
+          "    console.log(\"[INIT] userId:\", owner.user.id);\r",
+          "    console.log(\"[INIT] assigneeId:\", member.user.id);\r",
+          "  });\r",
+          "}"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:3000"
+    },
+    {
+      "key": "apiPrefix",
+      "value": "/api/v1"
+    },
+    {
+      "key": "projectId",
+      "value": "10000000-0000-4000-8000-000000000001"
+    },
+    {
+      "key": "userId",
+      "value": ""
+    },
+    {
+      "key": "assigneeId",
+      "value": ""
+    },
+    {
+      "key": "taskId",
+      "value": ""
+    }
+  ]
 }

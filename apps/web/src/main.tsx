@@ -1,17 +1,19 @@
-import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-
-import App from "./App.tsx";
+import { BrowserRouter } from "react-router-dom";
+import { AppProviders } from "./app/providers/app-providers.tsx";
 import "./styles/globals.scss";
+import App from "./App.tsx";
 
-const rootElement = document.getElementById("root");
+const root = document.getElementById("root");
 
-if (!rootElement) {
+if (!root) {
   throw new Error("Root element not found");
 }
 
-createRoot(rootElement).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+createRoot(root).render(
+  <AppProviders>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </AppProviders>,
 );

@@ -13,9 +13,7 @@ $breakpoints: (
     @media (min-width: map.get($breakpoints, $size)) {
       @content;
     }
-  }
-
-  @else {
+  } @else {
     @error "Unknown breakpoint: #{$size}";
   }
 }

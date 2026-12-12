@@ -1,5 +1,8 @@
 
-FROM node:24-bookworm-slim
+FROM node:26-bookworm-slim
+
+# Package manager
+RUN npm install -g npm@12.2.3
 
 WORKDIR /app
 

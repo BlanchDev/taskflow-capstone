@@ -30,10 +30,13 @@ Frontend ve API entegrasyon testleri `@taskflow/shared` paketindeki HTTP tipleri
 | DELETE | /api/v1/tasks/:id            | Görev silme               |
 | GET    | /api/v1/tasks/statistics     | Görev istatistikleri      |
 | GET    | /api/v1/users                | Kullanıcıları listeleme   |
+| POST   | /api/v1/users                | Kullanıcı oluşturma      |
 | GET    | /api/v1/users/:id            | Kullanıcı detayları       |
 | GET    | /api/v1/projects             | Projeleri listeleme       |
+| POST   | /api/v1/projects             | Proje oluşturma           |
 | GET    | /api/v1/projects/:id         | Proje detayları           |
 | GET    | /api/v1/projects/:id/members | Proje üyelerini listeleme |
+| POST   | /api/v1/projects/:id/members | Projeye üye ekleme        |
 
 ## 3. Response Standartları
 
@@ -442,6 +445,39 @@ Olası hatalar:
 - 400 INVALID_ID
 - 404 USER_NOT_FOUND
 
+### 7.3. Create User
+
+#### POST /api/v1/users
+
+Yeni bir kullanıcı kaydı oluşturur. E-posta veritabanında benzersizdir ve API yanıtlarında listelenmez.
+
+Header: `Content-Type: application/json`
+
+Request body:
+
+```json
+{
+  "name": "Deniz Yılmaz",
+  "email": "deniz@example.com"
+}
+```
+
+`name` 1–100 karakter, `email` geçerli ve en fazla 255 karakter olmalıdır. Başındaki ve sonundaki boşluklar temizlenir, e-posta küçük harfe dönüştürülür. Bilinmeyen alanlar reddedilir.
+
+Başarılı yanıt `201 Created` döndürür:
+
+```json
+{
+  "success": true,
+  "data": {
+    "id": "58b14bd9-0354-4755-a912-ec86ed4a5b88",
+    "name": "Deniz Yılmaz"
+  }
+}
+```
+
+Olası hatalar: `400 VALIDATION_ERROR`, `409 EMAIL_EXISTS`.
+
 ## 8. Project Endpoints
 
 ### 8.1. List Projects
@@ -537,6 +573,49 @@ Proje detayları ve üye listeleme endpoint'lerinde oluşabilecek hatalar:
 - 400 INVALID_ID
 - 404 PROJECT_NOT_FOUND
 
+### 8.4. Create Project
+
+#### POST /api/v1/projects
+
+Proje oluşturur ve seçilen kullanıcıyı aynı transaction içinde `owner` rolüyle projeye ekler.
+
+Request body:
+
+```json
+{
+  "name": "Web sitesi yenileme",
+  "description": "Yeni ürün sitesinin hazırlanması",
+  "ownerId": "5c09ea21-4863-475b-8b13-77d739b33ae1"
+}
+```
+
+`name` 1–150 karakter, `description` isteğe bağlı ve en fazla 5000 karakter, `ownerId` geçerli UUID olmalıdır. Açıklama boşsa `null` olarak kaydedilir. Bilinmeyen alanlar reddedilir.
+
+Başarılı yanıt `201 Created` ve oluşturulan projenin `id`, `name`, `description` ve `ownerId` alanlarını döndürür.
+
+Olası hatalar: `400 VALIDATION_ERROR`, `404 USER_NOT_FOUND`.
+
+### 8.5. Add Project Member
+
+#### POST /api/v1/projects/:id/members
+
+Mevcut kullanıcıyı projeye `admin` veya `member` rolüyle ekler. Projenin sahibi eklenirse rol `owner` olarak korunur.
+
+Request body:
+
+```json
+{
+  "userId": "58b14bd9-0354-4755-a912-ec86ed4a5b88",
+  "role": "member"
+}
+```
+
+Başarılı yanıt `201 Created` ile rolü, katılım zamanını ve üye bilgisini döndürür.
+
+Olası hatalar: `400 INVALID_ID`, `400 VALIDATION_ERROR`, `404 PROJECT_NOT_FOUND`, `404 USER_NOT_FOUND`, `409 MEMBER_EXISTS`.
+
+Bu endpoint'ler mevcut sürümde rol tabanlı yetkilendirme uygulamaz. API'de kimlik doğrulama da bulunmamaktadır.
+
 ## 9. Error Codes
 
 Aşağıdaki tablo temel hata kodlarını içermektedir.
@@ -549,6 +628,8 @@ Aşağıdaki tablo temel hata kodlarını içermektedir.
 | 404         | TASK_NOT_FOUND    | Görev bulunamadı             |
 | 404         | USER_NOT_FOUND    | Kullanıcı bulunamadı         |
 | 404         | PROJECT_NOT_FOUND | Proje bulunamadı             |
+| 409         | EMAIL_EXISTS      | E-posta adresi kullanımda    |
+| 409         | MEMBER_EXISTS     | Kullanıcı zaten proje üyesi  |
 | 404         | NOT_FOUND         | Endpoint bulunamadı          |
 
 ### Geçersiz UUID
@@ -605,7 +686,7 @@ CORS bir authentication veya authorization mekanizması değildir.
 
 Postman Collection manuel doğrulama ve endpoint gösterimi için korunmaktadır. Otomatik entegrasyon testleri Node.js'in yerleşik `node:test`, `node:assert/strict` ve native `fetch()` özellikleri kullanılarak çalıştırılır.
 
-- [TaskFlow Postman Collection](postman/TaskFlow-API.postman_collection.json)
+- [TaskFlow Postman Collection](postman/Taskflow-API.postman_collection.json)
 - [Native API entegrasyon test raporu (TAP)](tests/integration-results.tap)
 
 API ve PostgreSQL çalışır durumda olmalı, demo seed verileri yüklenmiş olmalıdır. Testler ayrılmış yerel geliştirme veya test veri tabanında çalıştırılmalıdır; sıralama ve üyelik testleri üç başlangıç görevi ve üç demo üyeyi bekler.
@@ -617,23 +698,23 @@ npm run typecheck:tests -w @taskflow/api
 npm run test:api
 ```
 
-| Test grubu | Senaryo |
-| --- | ---: |
-| Tasks | 11 |
-| Users | 2 |
-| Projects | 3 |
-| Validation & Errors | 6 |
-| System | 2 |
-| **Toplam** | **24** |
+| Test grubu          | Senaryo |
+| ------------------- | ------: |
+| Tasks               |      11 |
+| Users               |       2 |
+| Projects            |       3 |
+| Validation & Errors |       6 |
+| System              |       2 |
+| **Toplam**          |  **24** |
 
 ### Son doğrulanan API test sonuçları (12 Aralık 2026)
 
-| Metrik | Sonuç |
-| --- | ---: |
-| Ana test dahil toplam | 25 |
-| Başarılı test | 25 |
-| Başarısız test | 0 |
-| Atlanan / iptal edilen test | 0 |
+| Metrik                                   |     Sonuç |
+| ---------------------------------------- | --------: |
+| Ana test dahil toplam                    |        25 |
+| Başarılı test                            |        25 |
+| Başarısız test                           |         0 |
+| Atlanan / iptal edilen test              |         0 |
 | Docker API çalıştırmasının toplam süresi | 627,53 ms |
 
 Testler yerel API ve Docker API ortamlarında başarıyla doğrulanmıştır. Kullanıcı kimlikleri dinamik olarak çözülür. CRUD ve boş güncelleme testlerinde oluşturulan geçici görevlerin kaydedilmiş kimlikleri temizleme aşamasında kullanılır. Zorla sonlandırma veya ağ hatası halinde geçici kayıt kalabilir.
@@ -645,12 +726,12 @@ Bağımlılık denetimlerinde yerel monorepo için 12 Aralık 2026 tarihinde sı
 Mevcut API sürümünde aşağıdaki özellikler bulunmamaktadır:
 
 - Kimlik doğrulama ve yetkilendirme.
-- Kullanıcı oluşturma, güncelleme ve silme endpoint'leri.
-- Proje oluşturma, güncelleme ve silme endpoint'leri.
-- Proje üyeliklerini yönetme endpoint'leri.
+- Kullanıcı güncelleme ve silme endpoint'leri.
+- Proje güncelleme ve silme endpoint'leri.
+- Proje üyeliğini silme veya rolünü değiştirme endpoint'leri.
 - Rate limiting.
 - Soft delete.
 
-Görevler için tam CRUD desteği bulunmaktadır. Kullanıcılar ve projeler mevcut sürümde salt okunur kaynaklar olarak sunulmaktadır.
+Görevler için tam CRUD desteği bulunmaktadır. Kullanıcı oluşturma ve listeleme, ayrıca proje oluşturma, listeleme ve üye ekleme desteği vardır. Kullanıcı ve proje güncelleme/silme işlemleri mevcut değildir.
 
 API yerel geliştirme ve eğitim amaçlı tasarlanmıştır. Kimlik doğrulama ve yetkilendirme eklenmeden herkese açık production ortamına sunulması önerilmez.

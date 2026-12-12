@@ -1,47 +1,38 @@
-import { CircleCheck, Layers3, Moon, Sun } from "lucide-react";
-import { useState } from "react";
+import { Route, Routes } from "react-router-dom";
+import AppLayout from "./layouts/app-layout/app-layout.tsx";
+import {
+  DashboardPage,
+  NotFoundPage,
+  ProjectDetailsPage,
+  ProjectsPage,
+  SettingsPage,
+  TaskDetailsPage,
+  TasksPage,
+  TeamPage,
+} from "./pages/route-pages.tsx";
 
-import styles from "./App.module.scss";
-
-type Theme = "dark" | "light";
-
-export default function App() {
-  const [theme, setTheme] = useState<Theme>("dark");
-
-  function toggleTheme() {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-
-    document.documentElement.dataset.theme = nextTheme;
-    setTheme(nextTheme);
-  }
-
+function App() {
   return (
-    <main className={styles.container}>
-      <section className={styles.card}>
-        <div className={styles.logo}>
-          <Layers3 size={32} aria-hidden="true" />
-        </div>
+    <Routes>
+      <Route element={<AppLayout />}>
+        <Route index element={<DashboardPage />} />
 
-        <h1 className={styles.title}>TaskFlow</h1>
+        <Route path="tasks" element={<TasksPage />} />
 
-        <p className={styles.description}>
-          Organize your work, manage your projects and build something great together.
-        </p>
+        <Route path="tasks/:taskId" element={<TaskDetailsPage />} />
 
-        <span className={styles.status}>
-          <CircleCheck size={14} aria-hidden="true" />
-          Frontend initialized
-        </span>
+        <Route path="projects" element={<ProjectsPage />} />
 
-        <button type="button" className={styles.themeButton} onClick={toggleTheme}>
-          {theme === "dark" ? (
-            <Sun size={16} aria-hidden="true" />
-          ) : (
-            <Moon size={16} aria-hidden="true" />
-          )}
-          Switch to {theme === "dark" ? "light" : "dark"} mode
-        </button>
-      </section>
-    </main>
+        <Route path="projects/:projectId" element={<ProjectDetailsPage />} />
+
+        <Route path="team" element={<TeamPage />} />
+
+        <Route path="settings" element={<SettingsPage />} />
+
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
   );
 }
+
+export default App;

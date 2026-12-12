@@ -3,27 +3,27 @@
   color-scheme: dark;
 
   // Backgrounds
-  --color-background: #09090b;
-  --color-surface: #18181b;
-  --color-surface-hover: #27272a;
-  --color-surface-active: #3f3f46;
-  --color-input: #18181b;
+  --color-background: #1b201a;
+  --color-surface: #242a22;
+  --color-surface-hover: #30382d;
+  --color-surface-active: #4b5646;
+  --color-input: #242a22;
 
   // Text
-  --color-text: #fafafa;
-  --color-text-secondary: #d4d4d8;
-  --color-text-muted: #a1a1aa;
+  --color-text: #f1f0e8;
+  --color-text-secondary: #d4d8cc;
+  --color-text-muted: #aeb8a9;
 
   // Borders
-  --color-border: #27272a;
-  --color-border-strong: #3f3f46;
+  --color-border: #30382d;
+  --color-border-strong: #4b5646;
 
   // Brand
-  --color-primary: #8b5cf6;
-  --color-primary-hover: #7c3aed;
-  --color-primary-text: #c4b5fd;
-  --color-primary-soft: rgb(139 92 246 / 12%);
-  --color-on-primary: #09090b;
+  --color-primary: #c5a7ed;
+  --color-primary-hover: #d5bdf4;
+  --color-primary-text: #dfcbfa;
+  --color-primary-soft: rgb(197 167 237 / 14%);
+  --color-on-primary: #1b201a;
 
   // Semantic colors
   --color-success: #4ade80;
@@ -48,24 +48,24 @@
 :root[data-theme="light"] {
   color-scheme: light;
 
-  --color-background: #fafafa;
-  --color-surface: #ffffff;
-  --color-surface-hover: #f4f4f5;
-  --color-surface-active: #e4e4e7;
-  --color-input: #ffffff;
+  --color-background: #f6f5ef;
+  --color-surface: #fffdf8;
+  --color-surface-hover: #eeede5;
+  --color-surface-active: #dcded2;
+  --color-input: #fffdf8;
 
-  --color-text: #18181b;
-  --color-text-secondary: #3f3f46;
-  --color-text-muted: #52525b;
+  --color-text: #282e25;
+  --color-text-secondary: #424c3e;
+  --color-text-muted: #576151;
 
-  --color-border: #e4e4e7;
-  --color-border-strong: #d4d4d8;
+  --color-border: #dcded2;
+  --color-border-strong: #d4d8cc;
 
-  --color-primary: #7c3aed;
-  --color-primary-hover: #6d28d9;
-  --color-primary-text: #6d28d9;
-  --color-primary-soft: rgb(124 58 237 / 10%);
-  --color-on-primary: #ffffff;
+  --color-primary: #68498e;
+  --color-primary-hover: #533677;
+  --color-primary-text: #533677;
+  --color-primary-soft: rgb(104 73 142 / 10%);
+  --color-on-primary: #fffdf8;
 
   --color-success: #15803d;
   --color-success-soft: rgb(22 163 74 / 10%);

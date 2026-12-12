@@ -1,9 +1,17 @@
-import type { RequestHandler } from "express";
+import type { Request, RequestHandler } from "express";
 import type { ZodType } from "zod";
 
 import { AppError } from "../utils/app-error.ts";
 
 type ValidationSource = "body" | "params" | "query";
+
+export type ValidatedHandler<T, P = Request["params"]> = RequestHandler<
+  P,
+  unknown,
+  unknown,
+  Request["query"],
+  { validated: T }
+>;
 
 type ValidationOptions = {
   code?: string;

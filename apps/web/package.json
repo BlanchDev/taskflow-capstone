@@ -11,10 +11,13 @@
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
+    "@tanstack/react-query-devtools": "^5.108.7",
     "@taskflow/shared": "0.1.0",
     "lucide-react": "^1.90.0",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",

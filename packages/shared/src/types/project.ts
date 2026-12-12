@@ -20,3 +20,21 @@ export interface ProjectMember {
   joinedAt: string;
   user: User;
 }
+
+export interface CreateProjectInput {
+  name: string;
+  description?: string | null;
+  ownerId: string;
+}
+
+export interface AddProjectMemberInput {
+  userId: string;
+  role: Exclude<ProjectRole, "owner">;
+}
+
+export interface UserProjectRole {
+  userId: string;
+  projectId: string;
+  projectName: string;
+  role: ProjectRole;
+}

@@ -7,3 +7,8 @@ export interface UserDetails extends User {
   createdAt: string;
   updatedAt: string;
 }
+
+export interface CreateUserInput {
+  name: string;
+  email: string;
+}

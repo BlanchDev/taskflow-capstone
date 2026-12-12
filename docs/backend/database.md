@@ -81,6 +81,8 @@ Sistemdeki kullanıcı bilgilerini saklar.
 
 Kullanıcılar proje sahibi, proje üyesi, görev oluşturucusu veya görev sorumlusu olabilir.
 
+Kullanıcı oluşturma endpoint'i `name` ve benzersiz `email` alanlarını ister. Kullanıcı listeleme ve detay yanıtlarında e-posta istemciye gönderilmez.
+
 Email adresleri mevcut kullanıcı API endpoint'lerinde istemciye gönderilmez.
 
 ### 3.2. Projects
@@ -98,6 +100,8 @@ Sistemde oluşturulan projeleri temsil eder.
 
 Her proje bir kullanıcıya aittir. Bir proje birden fazla görev ve proje üyesi içerebilir.
 
+Proje oluşturulurken sahibi `project_members` tablosuna `owner` rolüyle aynı transaction içinde eklenir.
+
 ### 3.3. Project Members
 
 Kullanıcılar ile projeler arasındaki many-to-many ilişkiyi yönetir.
@@ -112,6 +116,8 @@ Kullanıcılar ile projeler arasındaki many-to-many ilişkiyi yönetir.
 `project_id` ve `user_id` kolonları birlikte composite primary key oluşturmaktadır.
 
 Bu yapı sayesinde aynı kullanıcı aynı projeye birden fazla kez üye olarak eklenemez.
+
+API, mevcut üyeyi tekrar ekleme isteğine `MEMBER_EXISTS` hatası döndürür. Proje sahibinin rolü `owner` olarak korunur. `admin` ve `member` rolleri üyelik oluşturma isteğinde seçilebilir.
 
 ### 3.4. Tasks
 

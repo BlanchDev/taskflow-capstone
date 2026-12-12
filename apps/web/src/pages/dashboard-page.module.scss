@@ -1,0 +1,348 @@
+.dashboard {
+  display: grid;
+  gap: 21px;
+}
+
+.overview {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(210px, 0.85fr);
+  align-items: center;
+  gap: 24px;
+  overflow: hidden;
+  min-height: 242px;
+  padding: clamp(24px, 3.2vw, 46px);
+  border: 1px solid #43513b;
+  border-radius: 17px;
+  background: radial-gradient(ellipse at 88% 42%, #3e5234, transparent 64%), #293326;
+  color: #f4f4ea;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 1;
+
+  h1 {
+    font-size: clamp(2rem, 3.8vw, 3.45rem);
+    line-height: 1.06;
+    letter-spacing: -0.062em;
+    font-weight: 740;
+    margin-block: 12px 9px;
+  }
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d2e2c6;
+  font-weight: 570;
+  font-size: 0.79rem;
+}
+
+.heroText {
+  color: #d5dfd0;
+  max-width: 44ch;
+  font-size: 0.91rem;
+  margin-bottom: 22px;
+}
+
+.heroProgress {
+  position: relative;
+  padding: 16px 0 16px 24px;
+  border-left: 1px solid #6f8462;
+  align-self: stretch;
+  display: grid;
+  align-items: center;
+}
+
+.heroProgressInfo {
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 7px;
+  width: min(100%, 194px);
+  color: #dfead9;
+  font-size: 0.77rem;
+  strong {
+    font-size: 3.15rem;
+    letter-spacing: -0.065em;
+    line-height: 1.02;
+    color: #e6f8d9;
+  }
+  progress {
+    appearance: none;
+    width: 100%;
+    height: 6px;
+    border: 0;
+    border-radius: 999px;
+    background: #596c50;
+    overflow: hidden;
+    &::-webkit-progress-bar {
+      background: #596c50;
+      border-radius: 999px;
+    }
+    &::-webkit-progress-value {
+      background: #c6e9ae;
+      border-radius: 999px;
+    }
+    &::-moz-progress-bar {
+      background: #c6e9ae;
+      border-radius: 999px;
+    }
+  }
+}
+
+.orbit {
+  position: absolute;
+  right: -140px;
+  top: 50%;
+  translate: 0 -50%;
+  width: 310px;
+  aspect-ratio: 1;
+  border: 1px solid #cdedaa38;
+  border-radius: 50%;
+  color: #c5e7ac66;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+
+  &::before,
+  &::after,
+  i {
+    content: "";
+    border: 1px solid #cdedaa36;
+    border-radius: 50%;
+    position: absolute;
+    inset: 22px;
+  }
+  &::after {
+    inset: 44px;
+  }
+  i:first-of-type {
+    inset: 67px;
+  }
+  i:last-of-type {
+    inset: 90px;
+  }
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.metric {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.81rem;
+  transition:
+    border-color var(--duration-fast),
+    background-color var(--duration-fast);
+
+  &:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-surface-hover);
+  }
+  > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 7px;
+  }
+  > strong {
+    font-size: 1.64rem;
+    line-height: 1.15;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-text);
+  }
+}
+
+.metricIcon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--color-primary-soft);
+  color: var(--color-primary-text);
+  &[data-color="amber"] {
+    background: var(--color-warning-soft);
+    color: var(--color-warning);
+  }
+  &[data-color="rose"] {
+    background: var(--color-danger-soft);
+    color: var(--color-danger);
+  }
+  &[data-color="green"] {
+    background: var(--color-success-soft);
+    color: var(--color-success);
+  }
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 17px 18px 14px;
+  gap: 12px;
+
+  h2 {
+    font-size: 1.03rem;
+    letter-spacing: -0.026em;
+  }
+  p {
+    color: var(--color-text-muted);
+    font-size: 0.77rem;
+    margin-top: 2px;
+  }
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 34px;
+  color: var(--color-primary-text);
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 650;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.queue {
+  list-style: none;
+  padding: 0;
+  margin: 0 16px 9px;
+
+  li {
+    border-top: 1px solid var(--color-border);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto 56px;
+    align-items: center;
+    gap: 10px;
+    min-height: 57px;
+    padding: 7px 2px;
+    font-size: 0.75rem;
+    transition: background-color var(--duration-fast);
+    &:hover {
+      background: var(--color-surface-hover);
+    }
+  }
+}
+
+.queueIcon {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  color: var(--color-text-muted);
+}
+
+.queueTask {
+  display: grid;
+  strong {
+    font-size: 0.83rem;
+    font-weight: 660;
+    overflow-wrap: anywhere;
+  }
+  small {
+    font-size: 0.71rem;
+    color: var(--color-text-muted);
+  }
+}
+
+.queueDate {
+  color: var(--color-text-secondary);
+}
+.queueDate,
+.queue a > :last-child {
+  text-align: right;
+}
+.emptyQueue {
+  padding: 0 18px 18px;
+  color: var(--color-text-muted);
+}
+.projects {
+  display: grid;
+  gap: 7px;
+  padding: 0 12px 12px;
+}
+
+@media (max-width: 790px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .dashboard {
+    gap: 14px;
+  }
+  .overview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 21px;
+  }
+  .heroProgress {
+    padding: 13px 0 0;
+    border-left: 0;
+    border-top: 1px solid #6f8462;
+  }
+  .heroProgressInfo {
+    grid-template-columns: 1fr auto;
+    width: min(100%, 260px);
+    align-items: center;
+  }
+  .heroProgressInfo strong {
+    font-size: 1.8rem;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .heroProgressInfo progress,
+  .heroProgressInfo > :last-child {
+    grid-column: 1 / -1;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .metric {
+    padding: 10px 12px;
+  }
+  .columns {
+    gap: 12px;
+  }
+  .queue {
+    margin-inline: 12px;
+  }
+  .queue a {
+    grid-template-columns: minmax(0, 1fr) auto 42px;
+    gap: 5px;
+  }
+  .queueIcon {
+    display: none;
+  }
+}
