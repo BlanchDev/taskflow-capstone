@@ -1,9 +1,12 @@
 import type { ApiErrorResponse } from "@taskflow/shared";
+import { toast } from "sonner";
 
-import { ApiError } from "./api-error.ts";
+import { ApiError, apiErrorMessage } from "./api-error.ts";
 
 const rawBaseUrl = import.meta.env.VITE_API_URL || "http://127.0.0.1:3000/api/v1";
+
 let BASE_URL = rawBaseUrl;
+
 while (BASE_URL.endsWith("/")) {
   BASE_URL = BASE_URL.slice(0, -1);
 }
@@ -25,11 +28,21 @@ async function executeRequest(endpoint: string, options: RequestInit = {}): Prom
   if (!response.ok) {
     const body = (await response.json().catch(() => null)) as ApiErrorResponse | null;
 
-    throw new ApiError(
+    const error = new ApiError(
       body?.error?.message || `Request failed with status ${response.status}`,
       response.status,
       body?.error?.code || "API_ERROR",
     );
+
+    if (error.code === "DEMO_MODE_WRITE_BLOCKED") {
+      toast.warning("Demo modu aktif", {
+        id: "demo-write-blocked",
+        description: apiErrorMessage(error, error.message),
+        duration: 6000,
+      });
+    }
+
+    throw error;
   }
 
   return response;

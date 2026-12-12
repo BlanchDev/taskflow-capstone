@@ -1,4 +1,5 @@
 import { Route, Routes } from "react-router-dom";
+import { Toaster } from "sonner";
 import AppLayout from "./layouts/app-layout/app-layout.tsx";
 import {
   DashboardPage,
@@ -13,25 +14,29 @@ import {
 
 function App() {
   return (
-    <Routes>
-      <Route element={<AppLayout />}>
-        <Route index element={<DashboardPage />} />
+    <>
+      <Toaster position="bottom-right" theme="system" richColors closeButton duration={5000} />
 
-        <Route path="tasks" element={<TasksPage />} />
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<DashboardPage />} />
 
-        <Route path="tasks/:taskId" element={<TaskDetailsPage />} />
+          <Route path="tasks" element={<TasksPage />} />
 
-        <Route path="projects" element={<ProjectsPage />} />
+          <Route path="tasks/:taskId" element={<TaskDetailsPage />} />
 
-        <Route path="projects/:projectId" element={<ProjectDetailsPage />} />
+          <Route path="projects" element={<ProjectsPage />} />
 
-        <Route path="team" element={<TeamPage />} />
+          <Route path="projects/:projectId" element={<ProjectDetailsPage />} />
 
-        <Route path="settings" element={<SettingsPage />} />
+          <Route path="team" element={<TeamPage />} />
 
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+          <Route path="settings" element={<SettingsPage />} />
+
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </>
   );
 }
 

@@ -25,6 +25,10 @@ const errorMessages = new Map([
     "Üye ekleme uç noktası çalışan API sürümünde yok. API sunucusunu güncel kodla yeniden başlatın.",
   ],
   ["VALIDATION_ERROR", "Formdaki bilgileri kontrol edip tekrar deneyin."],
+  [
+    "DEMO_MODE_WRITE_BLOCKED",
+    "Canlı sunum ortamındaki verileri korumak amacıyla yazma işlemleri devre dışı bırakılmıştır.",
+  ],
 ]);
 
 export function apiErrorMessage(error: Error, fallback: string) {
